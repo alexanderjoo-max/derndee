@@ -8,6 +8,8 @@ All Thai text lives in `src/locales/th.json`. Please read all of it. These choic
 | "Earn while you walk" | เดินไป มีรายได้เพิ่ม | Natural as a headline? |
 | Home headline | ไม่มีใครรู้จักกรุงเทพฯ ดีเท่าคนเดิน | Does คนเดิน read as the sellers here? |
 | "Her route. Her rules." | เส้นทางของเธอ เธอเลือกเอง | Proud, without sounding like a slogan? |
+| Under the street animation | ภาพจำลอง ไม่ใช่ผลจริง … ไม่มีการติดตามระหว่างทาง | Clear that nobody is followed? |
+| Animation labels | แจกการ์ดแล้ว / สแกนแล้ว / ใช้คูปองแล้ว | Natural and short enough? |
 | Coupon card with QR | การ์ดคูปอง QR | Or บัตรคูปองคิวอาร์? |
 | Tray panel | ป้ายติดแผง | Is แผง the word sellers use for the ticket tray? |
 | Pickup point | จุดรับของ | Clear to older readers? |

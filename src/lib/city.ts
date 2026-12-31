@@ -8,6 +8,8 @@ export function cityPaths() {
   const k = Math.cos((13.75 * Math.PI) / 180), W = 1000, s = W / ((x1 - x0) * k), H = Math.round((y1 - y0) * s);
   const at = ([x, y]: [number, number]) => [Math.round((x - x0) * k * s), Math.round((y1 - y) * s)];
   const ring = (r: [number, number][]) => { let last = ''; const out: string[] = []; for (const p of r) { const t = at(p).join(' '); if (t !== last) out.push(t); last = t; } return out.length > 3 ? 'M' + out.join('L') + 'z' : ''; };
-  return { W, H, areas: f.map((x) => ({ ...x.properties, d: (x.geometry.type === 'Polygon' ? [x.geometry.coordinates] : x.geometry.coordinates).map((poly: any) => poly.map(ring).join('')).join('') })) };
+  // The home page shows the inner city, where areas are large enough to tap.
+  const [cx0, cy0] = at([100.462, 13.835]), [cx1, cy1] = at([100.622, 13.69]);
+  return { W, H, centre: `${cx0} ${cy0} ${cx1 - cx0} ${cy1 - cy0}`, areas: f.map((x) => ({ ...x.properties, d: (x.geometry.type === 'Polygon' ? [x.geometry.coordinates] : x.geometry.coordinates).map((poly: any) => poly.map(ring).join('')).join('') })) };
 }
 export const langPaths = () => [{ params: { lang: 'th' } }, { params: { lang: 'en' } }];

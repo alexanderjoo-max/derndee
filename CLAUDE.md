@@ -14,7 +14,7 @@ Street advertising carried by Bangkok's walking lottery sellers. Static app on G
 | Build and view as GitHub Pages serves it | `npm run build && npm run preview` |
 | Live build (no demo data) | `npm run build:live` |
 | Rebuild icons after changing `/brand` | `npm run icons` |
-| Rebuild the picture shown when a link is shared (build first) | `npm run share` |
+| Rebuild the still street pictures and the picture shown when a link is shared (after changing `src/scene`) | `npm run scenes` |
 | Publish (pushes `dist` to `gh-pages`; pushing `main` alone does not) | `npm run deploy` |
 
 ## Where things go
@@ -42,9 +42,9 @@ Street advertising carried by Bangkok's walking lottery sellers. Static app on G
 - Every visible string lives in `src/locales/th.json` and `en.json`. Tests fail on missing keys, mismatched `{slots}` and Thai typed into screens. `{n|day|days}` picks a plural
 - Screens get messages as props through `pick(lang, …)`, so a page ships one language
 - Colours, type and radii come from `src/styles/tokens.css`. White on orange fails contrast at small sizes: use ink on orange, and `--rust` for small orange text
-- Look: a serious site with hints of cartoon, never the other way round. White page, IBM Plex Sans Thai headings, thin lines (`--edge`), small radii, a few flat blocks of strong colour
-- The cast (`Seller.tsx`) is an accent: home hero, one figure in the walker section, sign-up page, and a few success screens. Do not add more without asking. Mostly women. No names, no real people, no lottery ticket artwork. Give `uid` when a page shows the same person twice
-- Movement is brief and ends by itself (`cast.css`). Nothing loops, and content is never hidden until it animates
+- Look: tech and real life together. A lit, detailed Bangkok street above, precise data below. Not childish, no cartoon figures, no large flat blocks of colour. White page, IBM Plex Sans Thai headings, thin lines (`--edge`), orange as the accent
+- The street (`src/scene/`, shown by `Walk.astro`) is the signature. People have adult proportions. No names, no real people, no lottery ticket artwork (trays hold plain slips), no invented numbers. Cards go to adults, the school gate included. Always say it is an illustration and that walkers are not followed
+- Movement shows the product working. The walk loops, so it keeps its pause button, stops off screen and shows a still picture under reduced motion. Everything else plays once. Content is never hidden until it animates. Scenery is painted in a worker (`painter.ts`): keep it there or the walk stutters
 - Icons: `Icon.tsx`, 24px grid, one round 2.4 line. Do not redraw the logo
 - Links use `page()` and `asset()`, because the site may sit under `/derndee/`
 - Dates are Asia/Bangkok, through `src/domain/time.ts`

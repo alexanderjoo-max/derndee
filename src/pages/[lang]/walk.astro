@@ -2,11 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/app.css';
 import Icon from '../../components/Icon';
-import Seller from '../../components/Seller';
 import SignUp from '../../components/SignUp';
 import { MODE } from '../../config/brand';
 import { messages, pick } from '../../lib/i18n';
-import { page } from '../../lib/paths';
+import { asset, page } from '../../lib/paths';
 import { langPaths } from '../../lib/city';
 import { baht, fill } from '../../lib/format';
 import { PRODUCTS } from '../../data/products';
@@ -20,7 +19,7 @@ const lang = Astro.params.lang as Lang, t = messages(lang).walk;
     <div class="stack"><h1>{lang === 'th' ? t.title.split(' ').map((p) => <><span class="whole">{p}</span>{' '}</>) : t.title}</h1><p class="lead">{t.lead}</p><ul class="points">{t.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
       <p class="row"><button class="btn big" id="go">{t.start}</button><span class="muted">{t.takes}</span></p>
       {MODE === 'demo' && <p>{t.have} <a href={page(lang, 'work')}>{t.open}</a></p>}</div>
-    <div class="stage"><div class="star"><Seller kind="auntie" right="wave" uid="-s" /></div><p class="eg">{fill(t.example, { pay: baht(quote(PRODUCTS[0], 1, 1).payPerShift, lang) })}</p></div>
+    <div class="stage"><img src={asset('scenes/pier.webp')} alt="" width="1280" height="1120" /><p class="eg">{fill(t.example, { pay: baht(quote(PRODUCTS[0], 1, 1).payPerShift, lang) })}</p></div>
   </section>
   <div id="form" hidden><SignUp client:only="preact" lang={lang} m={pick(lang, 'common', 'errors', 'walk', 'days', 'daysLong', 'handoff', 'map', 'work')} /></div>
 </Base>
@@ -31,5 +30,5 @@ const lang = Astro.params.lang as Lang, t = messages(lang).walk;
 </script>
 <style>
   .intro { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: center; padding-block: 2.5rem; } h1 { font-size: var(--t-hero); } .lead { font-size: var(--t-xl); } .points { font-size: var(--t-l); margin-block: 0.75rem; }
-  .stage { background: var(--marigold); border-radius: var(--r-l); overflow: hidden; } .star { width: 62%; margin: 2rem auto -1.5rem; } .eg { position: relative; background: var(--ink); color: #fff; padding: 1.1rem 1.5rem; font: 600 var(--t-l)/1.45 var(--display); } @media (max-width: 760px) { .intro { grid-template-columns: 1fr; padding-top: 1rem; } .star { width: 52%; } }
+  .stage img { width: 100%; height: auto; border-radius: var(--r-l); } .eg { padding: 1rem 0 0; font: 600 var(--t-l)/1.45 var(--display); } @media (max-width: 760px) { .intro { grid-template-columns: 1fr; padding-top: 1rem; } .stage img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 100%; } }
 </style>

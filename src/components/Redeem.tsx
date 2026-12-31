@@ -1,9 +1,9 @@
+import { asset } from '../lib/paths';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { change, read, useStore } from '../data/store';
 import { findCoupon, redeem, RuleError } from '../data/actions';
 import { cleanCode } from '../domain/validate';
 import Icon from './Icon';
-import Seller from './Seller';
 import { Err, Gate, type Base } from './ui';
 
 export default function Redeem({ lang, m }: Base<'redeem'>) {
@@ -26,7 +26,7 @@ export default function Redeem({ lang, m }: Base<'redeem'>) {
     return () => { off = true; stream?.getTracks().forEach((x) => x.stop()); };
   }, [cam]);
   if (!state) return <Gate failed={failed} retry={retry} m={m} />;
-  if (done) return <div class="ask stack"><div class="cheer"><Seller kind="shop" holds="none" right="wave" /></div><h1>{t.done}</h1><button class="btn big" onClick={() => { setDone(false); setCode(''); setGood(null); }}>{t.another}</button></div>;
+  if (done) return <div class="ask stack"><img class="cheer" src={asset('scenes/thanks.webp')} alt="" width="840" height="520" /><h1>{t.done}</h1><button class="btn big" onClick={() => { setDone(false); setCode(''); setGood(null); }}>{t.another}</button></div>;
   return <div class="ask stack"><h1>{t.title}</h1><p class="lead">{t.lead}</p>
     <form class="stack" onSubmit={(e) => { e.preventDefault(); check(code); }}><div class="field"><label for="cc">{t.code}</label><input id="cc" class="code-in" autocomplete="off" autocapitalize="characters" spellcheck={false} value={code} onInput={(e) => { setCode(e.currentTarget.value.toUpperCase()); setGood(null); setErr(null); }} /></div>
       <Err code={err} m={m} />{!good && <div class="row"><button class="btn big grow" disabled={cleanCode(code).length < 8}>{t.check}</button><button type="button" class="btn plain big" onClick={() => { setNoCam(false); setCam(!cam); }}><Icon name="camera" />{t.camera}</button></div>}</form>

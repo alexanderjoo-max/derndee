@@ -3,7 +3,7 @@
 ## Made by the owner
 - 31 Dec 2026: run on GitHub, no Rails, no Render. Finish without stopping for approval. Use the supplied logo
 
-- 31 Dec 2026: white space, pops of colour and hand-drawn characters, mostly women. Then: less playful, a more serious typeface. **A serious site with hints of cartoon, not the other way round.** This replaces the cream design
+- 31 Dec 2026, latest: **tech and real life, not childish, fewer flat colours, with an animation of a walker giving out coupons around Bangkok.** This replaces the two earlier looks (handmade and retro, then serious with cartoon hints). White space, a serious typeface and mostly women still stand
 
 ## Money, privacy and legal: please confirm
 The brief says to ask about these. The owner asked not to be prompted, so each uses the cautious option and is easy to change.
@@ -34,8 +34,10 @@ The brief says to ask about these. The owner asked not to be prompted, so each u
 - **Fraud flags:** 20 scans in 10 minutes on one code, 5 from one phone, or any scan over 5 km away. For a person to look at, never automatic
 - **"Listen" buttons** use the phone's own Thai voice, which reads the real text, instead of silent placeholder files. Recordings can replace it
 - **Dates** use the Western year in Thai too, to avoid mix-ups with payment slips
-- **Characters:** drawn from scratch in code, inspired by the owner's reference. The stock picture itself is watermarked and unlicensed, so it is not used or traced. Mostly women, a range of ages, one man, one wheelchair user. Trays hold plain slips, because the brief rules out lottery ticket artwork
-- **Movement:** one short wave and sections easing into place once. Nothing loops, and it follows the phone's reduced motion setting
+- **The street:** drawn from scratch in code: Yaowarat, the river, a school gate, Silom and a night market. The stock picture the owner sent is watermarked and unlicensed, so it is not used or traced. Trays hold plain slips, because the brief rules out lottery ticket artwork
+- **School gate:** cards go to adults only in the picture. Whether walkers may hand out near schools is a question for `LEGAL_CHECKLIST.md`
+- **No numbers in the animation:** squares mark cards given and scanned, and the page says it is an illustration and that walkers are not followed. The price beside the map comes from the real price list
+- **Movement:** the walk loops and has a pause button, stops off screen, and becomes a still picture when the phone asks for less movement
 - **Type:** IBM Plex Sans Thai for headings and buttons: sober, clear in both languages, and from the same family as the text. IBM Plex Sans Thai Looped for text, because looped letters are easier for older readers
 - **Icon:** `derndee-icon.svg` was not supplied, so the app icon is the pin lifted unchanged from the logo
 - **Search engines** are told not to index the demo

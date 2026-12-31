@@ -1,4 +1,4 @@
-/* Design tokens. White page, sober type, thin lines, and a few flat blocks of strong colour.
+/* Design tokens. White page, sober type, thin lines. Colour comes from the street pictures and from orange, not from flat blocks.
    Contrast on white: ink 16.5, rust 6.1, leaf 6.0. Ink on pink 8.6, on sky 8.6, on marigold 10.3, on orange 4.6. White on orange is only 3.5, so it is never used for small text. */
 :root {
   --orange: #F04E23;

@@ -11,11 +11,10 @@ import type { Campaign, Lang, Product } from '../domain/types';
 import type { Messages } from '../lib/i18n';
 import { blankDraft, type Draft } from '../lib/draft';
 import { baht, day, fill, num } from '../lib/format';
-import { page } from '../lib/paths';
+import { asset, page } from '../lib/paths';
 import { brand, MODE } from '../config/brand';
 import Handoff from './Handoff';
 import Icon from './Icon';
-import Seller from './Seller';
 import { QuoteBox, unitWord } from './Price';
 import { Err, Img, PickImage, Qr, type Base } from './ui';
 import type { MapMessages } from './MapApp';
@@ -37,7 +36,7 @@ export default function Booking(p: BookingProps) {
   const q = product && quote(product, walkers, dates.length);
   const thin = <div class="note stack-s"><p><b>{t.togetherLimited}</b></p><button class="btn ink" onClick={askArea}>{t.request}</button></div>;
 
-  if (sent) return <div class="panel-body" ref={body}><div class="stack"><div class="cheer"><Seller kind="wheels" right="wave" /></div><h1 tabIndex={-1}>{t.doneTitle}</h1><p>{t.doneText}</p>
+  if (sent) return <div class="panel-body" ref={body}><div class="stack"><img class="cheer" src={asset('scenes/thanks.webp')} alt="" width="840" height="520" /><h1 tabIndex={-1}>{t.doneTitle}</h1><p>{t.doneText}</p>
     {MODE === 'live' && <Handoff m={m} text={[`${brand.name}: ${sent.businessName}`, sent.contact, sent.areaIds.map((id) => areaById(id)!.name[lang]).join(', '), `${sent.dates.map((x) => day(x, lang)).join(', ')} ${hhmm(sent.from)}–${hhmm(sent.to)}`, `${sent.product.name[lang]}: ${sent.walkers} × ${sent.dates.length}`, `${t.total}: ${baht(sent.quote.total, lang)}`, sent.headline, sent.offer, sent.url, sent.needsDesign && t.design].filter(Boolean).join('\n')} />}
     <a class="btn big" href={`${page(lang, 'campaigns')}?c=${sent.id}`}>{t.doneCta}</a><button class="link" onClick={() => { setSent(null); setD({ ...blankDraft(), businessName: d.businessName, contact: d.contact, category: d.category }); }}>{t.again}</button></div></div>;
 

@@ -1,0 +1,2 @@
+import { Street } from '../src/scene/street';
+(window as any).shot = async (o: { place: number; n: number; at: number; w: number; h: number; zoom?: number; focus?: number }) => { document.body.innerHTML = `<canvas style="display:block;width:${o.w}px;height:${o.h}px"></canvas>`; const el = document.querySelector('canvas')!, s = new Street(el, null, { zoom: o.zoom, focus: o.focus }); s.still(o.place, o.n, o.at); return el.toDataURL('image/png'); };

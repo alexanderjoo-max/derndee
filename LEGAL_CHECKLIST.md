@@ -36,6 +36,7 @@ Open questions only. Nothing here is legal advice, and the app states no legal c
 - [ ] Who is liable if a sample causes harm? What insurance is needed?
 - [ ] Which food, cosmetic and health rules apply to samples?
 - [ ] Is the blocked ad list complete?
+- [ ] May walkers hand out cards near schools? Which ads must stay away from them?
 
 ## Before launch
 - [ ] Review the draft privacy notice and terms in both languages

@@ -10,6 +10,10 @@ All Thai text lives in `src/locales/th.json`. Please read all of it. These choic
 | "Her route. Her rules." | เส้นทางของเธอ เธอเลือกเอง | Proud, without sounding like a slogan? |
 | Under the street animation | ภาพจำลอง ไม่ใช่ผลจริง … ไม่มีการติดตามระหว่างทาง | Clear that nobody is followed? |
 | Animation labels | แจกการ์ดแล้ว / สแกนแล้ว / ใช้คูปองแล้ว | Natural and short enough? |
+| "Hard-working" | ผู้ขยันขันแข็ง / ขยันที่สุด | Respectful, not patronising? |
+| "Same walk. More income." | เดินเท่าเดิม รายได้เพิ่มขึ้น | Natural as a headline? |
+| Few other ways to earn | มีทางหารายได้อื่นไม่มาก | Respectful to older and disabled sellers? |
+| "Support a walker" button | สนับสนุนคนเดิน | Sounds like hiring, not charity? |
 | Coupon card with QR | การ์ดคูปอง QR | Or บัตรคูปองคิวอาร์? |
 | Tray panel | ป้ายติดแผง | Is แผง the word sellers use for the ticket tray? |
 | Pickup point | จุดรับของ | Clear to older readers? |

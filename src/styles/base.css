@@ -17,7 +17,7 @@ button { cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -6rem; background: var(--ink); color: var(--cream); padding: 0.75rem 1rem; border-radius: var(--r-s); z-index: 100; }
 .skip:focus { top: 1rem; }
-.wrap { width: min(100% - 2rem, var(--wrap)); margin-inline: auto; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 .stack { display: grid; gap: 1rem; } .stack-s { display: grid; gap: 0.5rem; } .stack-l { display: grid; gap: 2rem; }
 .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; } .between { justify-content: space-between; }
 .muted { color: var(--ink-2); } .small { font-size: var(--t-s); } .num { font-variant-numeric: tabular-nums; }

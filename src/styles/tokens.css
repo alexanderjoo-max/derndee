@@ -26,5 +26,6 @@
   --r-s: 8px; --r-m: 12px; --r-l: 16px; --r-pill: 999px;
   --edge: 1px solid #C9C3D3;
   --tap: 48px;
-  --wrap: 1180px;
+  --wrap: 1120px;
+  --gutter: clamp(1.5rem, 7vw, 7rem); /* space left and right of every page */
 }

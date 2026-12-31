@@ -16,10 +16,10 @@
   --ink-2: #57526F;      /* secondary text, 7.4 on white */
   --line: #E4DFEA;
 
-  --display: 'Bricolage Grotesque Variable', 'IBM Plex Sans Thai', 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Noto Sans Thai Variable', 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
   --body: 'IBM Plex Sans Thai Looped', 'Noto Sans Thai Looped', system-ui, sans-serif;
 
-  --heavy: 800; /* headings and big numbers. Thai stops at 700, the heaviest IBM Plex Sans Thai */
+  --heavy: 800; /* headings and big numbers */
 
   --t-s: 0.9375rem; --t-m: 1.0625rem; --t-l: 1.25rem; --t-xl: 1.625rem;
   --t-2xl: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem);
@@ -31,3 +31,5 @@
   --wrap: 1120px;
   --gutter: clamp(1.5rem, 7vw, 7rem); /* space left and right of every page */
 }
+/* Noto Sans Thai needs its heaviest weight to look as bold as Bricolage at 800. Bricolage stops at 800, so numbers do not change. */
+html[lang='th'] { --heavy: 900; }

@@ -21,7 +21,7 @@
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
     "@fontsource-variable/bricolage-grotesque": "^6.0.3",
-    "@fontsource/ibm-plex-sans-thai": "^6.0.0",
+    "@fontsource-variable/noto-sans-thai": "^6.0.1",
     "@fontsource/ibm-plex-sans-thai-looped": "^6.0.0",
     "astro": "^7.5.5",
     "maplibre-gl": "^6.23.1",

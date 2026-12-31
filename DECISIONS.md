@@ -43,7 +43,7 @@ The brief says to ask about these. The owner asked not to be prompted, so each u
 - **Not on the site:** how many people a walker passes each day. The figure of about 1,000 is our own estimate until walkers count it
 - **Wording:** says many sellers have "few other ways to earn", not that they cannot get other jobs. The first is what the sources show, and it is more respectful
 - **Movement:** the walk loops and has a pause button, stops off screen, and becomes a still picture when the phone asks for less movement
-- **Type:** Bricolage Grotesque for headings, buttons and big numbers, chosen by the owner to match oriahomes.com. Headings and big numbers are extra bold (800), buttons bold (700). It has no Thai letters, so Thai falls through to IBM Plex Sans Thai. IBM Plex Sans Thai Looped for text, because looped letters are easier for older readers
+- **Type:** Bricolage Grotesque for headings, buttons and big numbers, chosen by the owner to match oriahomes.com. Headings and big numbers are extra bold (800), buttons bold (700). It has no Thai letters, so Thai falls through to Noto Sans Thai, at 900 where the English is 800 so both look equally heavy. Kanit was compared and is too cramped at that weight. IBM Plex Sans Thai Looped for text, because looped letters are easier for older readers
 - **Icon:** `derndee-icon.svg` was not supplied, so the app icon is the pin lifted unchanged from the logo
 - **Search engines** are told not to index the demo
 - **Publishing:** `npm run deploy` builds, checks and pushes to the `gh-pages` branch. A plain push to `main` does not change the live site, because the GitHub login on this computer may not add automatic workflows

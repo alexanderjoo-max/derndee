@@ -18,4 +18,10 @@ npm install
 npm run dev
 ```
 
+## Publish
+```bash
+npm run deploy
+```
+This runs the checks, builds, and updates the live site in a minute or two. Pushing to `main` alone does not.
+
 More: [plan](PLAN.md), [decisions](DECISIONS.md), [backend](BACKEND.md), [data sources](DATA_SOURCES.md), [legal questions](LEGAL_CHECKLIST.md), [Thai to review](THAI_REVIEW.md).

@@ -6,10 +6,10 @@ export const brand = {
   logo: 'brand/derndee-logo.svg',
   tagline: { th: 'ใบปลิวของคุณ เดินไปถึงคน', en: 'Your flyers, on foot' },
   /**
-   * Leave blank until they are real. Blank ones are hidden, and the live build refuses to run with both blank.
+   * Type them in here, or set PUBLIC_SUPPORT_EMAIL, _LINE and _PHONE when building. Leave blank until they are real. Blank ones are hidden, and the live build refuses to run with both blank.
    * lineId is the official account ID including @.
    */
-  support: { email: '', lineId: '', phone: '' } as { email: string; lineId: string; phone: string },
+  support: { email: import.meta.env.PUBLIC_SUPPORT_EMAIL || '', lineId: import.meta.env.PUBLIC_SUPPORT_LINE || '', phone: import.meta.env.PUBLIC_SUPPORT_PHONE || '' } as { email: string; lineId: string; phone: string },
 };
 
 /** "demo" keeps everything in the visitor's browser. "live" sends requests to the team as messages. See BACKEND.md. */

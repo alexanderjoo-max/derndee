@@ -11,6 +11,7 @@ The brief says to ask about these. The owner asked not to be prompted, so each u
 | Prices | Only the coupon card's 1.50 / 0.75 / 200 comes from the brief. **Every other price, print cost and minimum order is a placeholder** (`src/data/products.ts`) |
 | Printing | Charged at cost, so margin comes only from handing out |
 | Survey pay | The walker is paid the full base for the planned number of responses, even if fewer come in |
+| Length of a shift | A walker earns the same 150 THB whether the overlap with the campaign is 3 hours or 9, because pay is per 200 cards. Decide whether to cap the hours |
 | Redemption bonus | Off (0) unless admin sets one when approving. It comes out of Derndee's margin |
 | Refunds | No rule written. Cancelling after payment is possible and the refund is handled by hand |
 | Phone and PromptPay | A static site has no safe place for them. The demo keeps the last 4 digits only. The live build does not ask for PromptPay at all |
@@ -34,3 +35,8 @@ The brief says to ask about these. The owner asked not to be prompted, so each u
 - **Type:** Mitr for headings to match the logo. IBM Plex Sans Thai Looped for text, because looped letters are easier for older readers
 - **Icon:** `derndee-icon.svg` was not supplied, so the app icon is the pin lifted unchanged from the logo
 - **Search engines** are told not to index the demo
+- **Publishing:** `npm run deploy` builds, checks and pushes to the `gh-pages` branch. A plain push to `main` does not change the live site, because the GitHub login on this computer may not add automatic workflows
+- **Security policy:** every page allows only its own scripts, plus the map host. GitHub Pages cannot send headers, so nothing stops another site framing the pages. Add that when there is a server
+- **npm audit:** 9 findings on 31 Dec 2026 (2 high), all in Astro's build-time HTML and SVG parsers, which only read this project's own files. None reach visitors. The offered fix downgrades Astro by two major versions, so it was not applied. Check again when Astro updates
+- **Payout file:** carries the last 4 PromptPay digits only, to match against the team's own list
+- **Bonus after payday:** gets its own payout line

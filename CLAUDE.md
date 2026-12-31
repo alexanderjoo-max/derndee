@@ -14,7 +14,7 @@ Street advertising carried by Bangkok's walking lottery sellers. Static app on G
 | Build and view as GitHub Pages serves it | `npm run build && npm run preview` |
 | Live build (no demo data) | `npm run build:live` |
 | Rebuild icons after changing `/brand` | `npm run icons` |
-| Publish | `npm run deploy` |
+| Publish (pushes `dist` to `gh-pages`; pushing `main` alone does not) | `npm run deploy` |
 
 ## Where things go
 
@@ -44,5 +44,7 @@ Street advertising carried by Bangkok's walking lottery sellers. Static app on G
 - Icons: `Icon.tsx`, 24px grid, one round 2.4 line. Do not redraw the logo
 - Links use `page()` and `asset()`, because the site may sit under `/derndee/`
 - Dates are Asia/Bangkok, through `src/domain/time.ts`
+- Tables sit in `<div class="scroll" role="region" tabIndex={0} aria-label=…>` so keyboards can reach them
+- Anything importing `demo.ts` must test `import.meta.env.PUBLIC_MODE` right there, not `MODE`, or sample data ends up in the live build. `live.spec.ts` checks
 - New UI: check 375px and 1440px in both languages
 - Changes are additive. Do not restyle or remove working features unless asked

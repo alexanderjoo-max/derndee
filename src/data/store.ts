@@ -3,7 +3,7 @@ import type { Area, State } from '../domain/types';
 import type { Geometry } from '../domain/geo';
 import { asset } from '../lib/paths';
 import { applyRetention, emptyState, RuleError } from './actions';
-import { clearImages, deleteImages } from './images';
+import { clearImages, deleteImages, tidyImages } from './images';
 
 /**
  * The only door to saved data. Screens call `read` and `change`; rules live in actions.ts.
@@ -56,7 +56,8 @@ async function hydrate() {
     if (fresh) save();
   } else state = s;
   const old = applyRetention(state);
-  if (old.length) { save(); void deleteImages(old); }
+  if (old.length) { save(); void deleteImages(old).catch(() => {}); }
+  void tidyImages((localStorage.getItem(KEY) ?? '') + (localStorage.getItem('derndee-draft-v1') ?? '')).catch(() => {});
 }
 
 function save() {

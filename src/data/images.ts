@@ -20,10 +20,15 @@ export async function saveImage(file: File, maxSide = 1200): Promise<string> {
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
   const blob = await new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('file'))), 'image/jpeg', 0.82));
-  const id = 'img_' + crypto.randomUUID();
+  const id = `img_${Date.now()}_${crypto.randomUUID()}`;
   await tx('readwrite', (s) => s.put(blob, id));
   return id;
 }
 export const loadImage = (id: string) => tx<Blob | undefined>('readonly', (s) => s.get(id));
 export const deleteImages = async (ids: string[]) => { for (const id of ids) await tx('readwrite', (s) => s.delete(id)); };
 export const clearImages = () => tx('readwrite', (s) => s.clear());
+/** Deletes pictures nothing points to any more, such as replaced artwork. Leaves the last day alone in case a form is still open. */
+export async function tidyImages(inUse: string, now = Date.now()) {
+  const keys = (await tx<IDBValidKey[]>('readonly', (s) => s.getAllKeys())).map(String);
+  await deleteImages(keys.filter((k) => !inUse.includes(k) && now - (Number(k.split('_')[1]) || 0) > 86400_000));
+}

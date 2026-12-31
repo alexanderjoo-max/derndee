@@ -15,6 +15,8 @@ const [title, desc] = m.meta[name] as [string, string];
 const other: Lang = lang === 'th' ? 'en' : 'th';
 const abs = (p: string) => new URL(p, Astro.site).href;
 const demo = MODE === 'demo';
+// Without a server, messages to the team are the only way a live request arrives.
+if (!demo && !brand.support.email && !brand.support.lineId) throw new Error('Live build stopped: set an email or LINE ID under support in src/config/brand.ts, or no request can reach you.');
 const nav = [['map', c.map], ['how', c.how], ['pricing', c.pricing], ['faq', c.faq], ['walk', c.walk]] as const;
 ---
 <!doctype html>

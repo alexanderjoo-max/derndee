@@ -11,6 +11,7 @@ import Icon from '../Icon';
 import { Sure } from '../ui';
 import { Money } from './Campaigns';
 import { Fact, type AdminProps } from './shared';
+import { ScanCheck } from './ScanCheck';
 import MatchMap from './MatchMap';
 
 export function CampaignPage({ c, back, ...p }: AdminProps & { c: Campaign; back: () => void }) {
@@ -32,7 +33,7 @@ export function CampaignPage({ c, back, ...p }: AdminProps & { c: Campaign; back
       <span class="small muted">{shiftsOf(state, a.id).map((x) => day(x.date, lang)).join(', ')}</span>
       {a.status === 'offered' && <button class="btn leaf slim start" onClick={() => run((s) => answerJob(s, a.id, true))}>{t.acceptDemo}</button>}
       {['offered', 'accepted'].includes(a.status) && shiftsOf(state, a.id).some((x) => x.status === 'planned') && <Sure cls="link start" ask={`${t.drop}?`} yes={m.common.yes} no={m.common.no} run={() => run((s) => dropOut(s, a.id))}>{t.drop}</Sure>}</li>)}</ul></section>}
-    {['paid', 'matching', 'scheduled', 'live', 'completed'].includes(c.state) && <div class="grid2"><section class="card stack"><h2>{t.pickup}</h2><div class="field"><label class="sr" for="pu">{t.pickup}</label><input id="pu" value={pickup} onInput={(e) => { setSaved(false); setPick(e.currentTarget.value); }} /></div><div class="row"><button class="btn plain" onClick={() => setSaved(run((s) => setPickup(s, c.id, pickup)))}>{m.common.save}</button>{saved && <span role="status">{m.common.saved}</span>}</div></section><Stock {...p} c={c} /></div>}
+    {['paid', 'matching', 'scheduled', 'live', 'completed'].includes(c.state) && <div class="grid2"><section class="card stack"><h2>{t.pickup}</h2><div class="field"><label class="sr" for="pu">{t.pickup}</label><input id="pu" value={pickup} onInput={(e) => { setSaved(false); setPick(e.currentTarget.value); }} /></div><div class="row"><button class="btn plain" onClick={() => setSaved(run((s) => setPickup(s, c.id, pickup)))}>{m.common.save}</button>{saved && <span role="status">{m.common.saved}</span>}</div></section><Stock {...p} c={c} />{jobs.length > 0 && <ScanCheck {...p} c={c} />}</div>}
     {c.state === 'live' && <Sure cls="btn plain start" ask={`${t.finish}?`} yes={m.common.yes} no={m.common.no} run={() => run((s) => completeCampaign(s, c.id))}>{t.finish}</Sure>}</div>;
 }
 

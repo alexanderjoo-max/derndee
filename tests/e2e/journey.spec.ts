@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { book } from './helpers';
+import { book, tab } from './helpers';
 
 /** Booked, approved, paid and offered to walkers, all through the screens. Returns the business's campaign link. */
 async function offered(page: Page) {
@@ -41,6 +41,17 @@ test('one whole campaign: offer, accept, walk, scan, redeem, prove', async ({ pa
   // Admin sees that location was noted and accepts the proof.
   await page.goto('en/admin/'); await expect(page.getByText('Location noted')).toHaveCount(2); await page.getByRole('button', { name: 'Accept proof' }).click(); await expect(page.getByRole('button', { name: 'Accept proof' })).toHaveCount(0);
   await page.goto(mine); await expect(page.locator('.timeline .now')).toContainText('Out walking');
+  // Results: 200 given, 12 left. One person scanned twice.
+  const tile = (k: string) => page.locator('.tiles div', { hasText: k }).locator('dd');
+  await expect(tile('Handed out')).toHaveText('188'); await expect(tile('People who scanned')).toHaveText('1'); await expect(tile('Coupons used')).toHaveText('1'); await expect(tile('Cost per coupon used')).toHaveText('1,380 THB');
+  await page.getByText('See as a table').click(); await expect(page.locator('.chart td').last()).not.toBeEmpty();
+  expect(await page.locator('main').innerText()).not.toMatch(/Sample walker/); // a business never sees who walked
+  // The walker is owed 150 for the shift and 5 for the coupon. Pay it, and the walker sees it.
+  await page.goto('en/admin/'); await tab(page, 'Payouts'); const row = page.locator('tr', { hasText: '155.00' }); await expect(row).toHaveCount(1);
+  const file = page.waitForEvent('download'); await page.getByRole('button', { name: 'Download CSV' }).click(); expect((await file).suggestedFilename()).toMatch(/derndee-payouts-.*\.csv/);
+  await row.getByRole('button', { name: 'Mark as paid' }).click(); await page.goto('en/work/'); await page.getByRole('button', { name: 'Money' }).click(); await expect(page.locator('.picked')).toContainText('Paid');
+  // Run again opens the same plan at the price step, with a fresh date.
+  await page.goto(mine); await page.getByRole('button', { name: 'Run again' }).click(); await expect(page.locator('[data-total]')).toHaveAttribute('data-total', String(600 * 230));
   // Codes mean nothing in someone else's browser.
   const other = await (await browser.newContext({ locale: 'en-GB' })).newPage(); await other.goto(new URL(`en/r/?c=${code}`, page.url().split('/en/')[0] + '/').href); await expect(other.getByRole('heading')).toContainText('not active'); await other.context().close();
 });
@@ -53,4 +64,14 @@ test('saying no costs a walker nothing, and dropping out reopens matching', asyn
   await openCampaign(page); await expect(page.locator('.cover')).toContainText('2 held'); await expect(page.getByRole('button', { name: /Offer to the best 1/ })).toBeVisible();
   await page.getByRole('button', { name: 'Demo: accept for them' }).first().click(); await page.getByRole('button', { name: 'Remove and replace' }).first().click(); await page.getByRole('button', { name: 'Yes', exact: true }).click();
   await expect(page.getByRole('button', { name: /Offer to the best 2/ })).toBeVisible();
+});
+
+test('admin sees scan totals and warning signs without pay changing', async ({ page }) => {
+  await page.goto('en/admin/'); await tab(page, 'Campaigns'); await page.locator('.camp', { hasText: 'Sample noodle shop' }).click();
+  const box = page.locator('section', { has: page.getByRole('heading', { name: 'Scans', exact: true }) }).last(); await expect(box).toContainText('Nothing unusual');
+  await page.evaluate(() => { const k = 'derndee-state-v1', s = JSON.parse(localStorage.getItem(k)!), x = s.scans[0]; for (let i = 0; i < 25; i++) s.scans.push({ ...x, id: 'x' + i, deviceId: 'same', point: { lat: 18.79, lng: 98.98 } }); localStorage.setItem(k, JSON.stringify(s)); });
+  const owed = () => page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('derndee-state-v1')!).payouts)), before = await owed();
+  await page.reload(); await tab(page, 'Campaigns'); await page.locator('.camp', { hasText: 'Sample noodle shop' }).click();
+  for (const x of [/scans in 10 minutes/, /25 scans from one phone/, /25 scans far from the area/]) await expect(box).toContainText(x);
+  expect(await owed()).toBe(before);
 });

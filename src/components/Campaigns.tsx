@@ -9,7 +9,9 @@ import { baht, day, fill, num, stamp } from '../lib/format';
 import { page } from '../lib/paths';
 import { MODE } from '../config/brand';
 import { Card } from './Booking';
+import { again } from '../lib/draft';
 import Icon from './Icon';
+import Results from './Results';
 import { QuoteBox } from './Price';
 import { Err, Gate, PickImage, Qr, Sure, type Base } from './ui';
 
@@ -33,10 +35,11 @@ function Detail({ lang, m, c, state, back }: P & { c: Campaign; state: State; ba
   const t = m.biz, [err, setErr] = useState<string | null>(null);
   const run = (f: (s: State) => void) => { const e = change(f); setErr(e); };
   return <div class="wrap detail"><button class="link no-print" onClick={back}><Icon name="back" />{t.title}</button>
-    <div class="row between"><h1>{c.headline}</h1><span class={`tag ${stateTone(c.state)}`}>{m.states[c.state]}</span></div>
+    <div class="row between"><h1>{c.headline}</h1><div class="row"><span class={`tag ${stateTone(c.state)}`}>{m.states[c.state]}</span>{['completed', 'live', 'cancelled'].includes(c.state) && <button class="btn no-print" onClick={() => { again(c); location.href = page(lang, 'map'); }}>{t.again}</button>}</div></div>
     <p class="muted">{c.businessName}{c.demo && <> <span class="tag off">{m.common.demoTag}</span></>}</p><Err code={err} m={m} />
     {c.state === 'rejected' && <p class="note"><b>{t.rejected}:</b> {c.rejectReason}</p>}
     {c.state === 'awaiting_payment' && <Pay {...{ lang, m, c, run, setErr }} />}
+    {(['live', 'completed'].includes(c.state) || state.shifts.some((x) => x.campaignId === c.id && x.checkIn)) && <Results {...{ lang, m, c, state }} />}
     <div class="cols">
       <section class="card stack"><h2>{t.history}</h2><ol class="timeline">{c.history.filter((h) => h.state !== 'draft').map((h, i, all) => <li key={h.at + h.state} class={i === all.length - 1 ? 'now' : ''}><b>{m.states[h.state]}</b><span class="muted small">{stamp(h.at, lang)}</span></li>)}</ol>
         <div class="no-print">{canMove(c.state, 'cancelled') && c.state !== 'live' && <Sure ask={t.cancelSure} yes={t.cancelYes} no={t.keep} run={() => run((s) => cancelCampaign(s, c.id))}>{t.cancel}</Sure>}</div></section>

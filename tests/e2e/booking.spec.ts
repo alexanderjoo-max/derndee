@@ -6,7 +6,7 @@ test('book, approve, pay by slip, confirm', async ({ page }) => {
   await page.getByRole('link', { name: 'See my campaign' }).click(); const mine = page.url();
   await expect(page.locator('.timeline .now')).toContainText('Being checked'); await expect(page.getByText('Pay for this campaign')).toHaveCount(0);
   await page.goto('en/admin/'); const card = page.locator('li.card', { hasText: 'Test Noodles' });
-  await expect(card).toContainText('450 THB'); // margin: 900 charged for handing out, 450 to walkers
+  await expect(card).toContainText('135 THB'); // margin: 900 charged for handing out, 765 to walkers
   await card.getByRole('button', { name: 'Reject' }).click(); await card.getByRole('button', { name: 'Reject' }).click(); await expect(page.getByRole('alert').first()).toContainText('Write a reason'); await card.getByRole('button', { name: 'Cancel' }).click();
   await card.getByRole('button', { name: 'Approve' }).click();
   await page.goto(mine); await expect(page.getByText('do not send real money')).toBeVisible();

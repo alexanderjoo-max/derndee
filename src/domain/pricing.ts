@@ -7,19 +7,22 @@ const whole = (n: number, name: string) => {
 
 export function quote(p: Product, walkers: number, days: number): Quote {
   whole(walkers, 'walkers'); whole(days, 'days');
-  [p.price, p.walkerPay, p.makePrice, p.makeCost, p.unitsPerShift].forEach((n) => whole(n, 'product amount'));
+  [p.price, p.walkerShare, p.makePrice, p.makeCost, p.unitsPerShift].forEach((n) => whole(n, 'product amount'));
+  if (p.walkerShare > 100) throw new Error('walkerShare is a percent');
   const shifts = walkers * days;
   const units = shifts * p.unitsPerShift;
   const made = p.makePer === 'walker' ? walkers : units;
   const distribution = units * p.price;
   const making = made * p.makePrice;
-  const walkerPayTotal = units * p.walkerPay;
+  // Worked out per shift, not per piece: 85% of 1.50 baht is not a whole satang. Any part of a satang goes to the walker.
+  const payPerShift = Math.ceil((p.unitsPerShift * p.price * p.walkerShare) / 100);
+  const walkerPayTotal = shifts * payPerShift;
   const makeCostTotal = made * p.makeCost;
   const total = distribution + making;
   return {
     walkers, days, shifts, units, pricePerUnit: p.price, distribution, making, total,
     walkerPayTotal, makeCostTotal, margin: total - walkerPayTotal - makeCostTotal,
-    payPerShift: p.unitsPerShift * p.walkerPay,
+    payPerShift,
     belowMinimum: units < p.minUnits,
   };
 }

@@ -17,14 +17,16 @@ import { area, booked, NOW, walker } from './fixtures';
 const any = { weekdays: [], from: 660, to: 840, places: [], english: false, productId: null };
 
 describe('quote', () => {
-  it('uses the owner’s card prices: 300 THB in, 150 THB to the walker, per walker per day', () => {
+  it('uses the owner’s card prices: 300 THB in, 255 THB (85%) to the walker, per walker per day', () => {
     const q = quote(PRODUCTS[0], 1, 1);
-    expect([q.units, q.distribution, q.payPerShift]).toEqual([200, 30000, 15000]);
+    expect([q.units, q.distribution, q.payPerShift]).toEqual([200, 30000, 25500]);
   });
   it('adds up, and margin is what is left after pay and printing', () => {
     const q = quote(PRODUCTS[0], 4, 3);
-    expect(q).toMatchObject({ shifts: 12, units: 2400, distribution: 360000, making: 192000, total: 552000, walkerPayTotal: 180000, margin: 180000 });
+    expect(q).toMatchObject({ shifts: 12, units: 2400, distribution: 360000, making: 192000, total: 552000, walkerPayTotal: 306000, margin: 54000 });
   });
+  it('gives walkers 85% of the hand-out fee on every product, and none of the printing', () => PRODUCTS.forEach((p) => { const q = quote(p, 3, 3); expect(q.walkerPayTotal * 100).toBe(q.distribution * 85); }));
+  it('rounds part of a satang up, in the walker’s favour', () => expect(quote({ ...PRODUCTS[0], unitsPerShift: 1 }, 1, 1)).toMatchObject({ payPerShift: 128, walkerPayTotal: 128, margin: 22 }));
   it('charges worn items once per walker, not once per day', () => expect(quote(PRODUCTS.find((p) => p.id === 'wearable')!, 3, 5).making).toBe(45000));
   it('refuses fractions of a satang', () => expect(() => quote({ ...PRODUCTS[0], price: 1.5 }, 1, 1)).toThrow());
   it('reads baht without rounding errors', () => expect(['1.50', '0.29', '1,200', '1.005', '-1', 'x'].map(parseBaht)).toEqual([150, 29, 120000, null, null, null]));

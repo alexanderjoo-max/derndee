@@ -9,10 +9,10 @@ import { Err } from '../ui';
 import type { AdminProps } from './shared';
 
 function ProductForm({ p, lang, m, run }: AdminProps & { p: Product }) {
-  const t = m.admin, [v, setV] = useState({ th: p.name.th, en: p.name.en, price: bahtInput(p.price), pay: bahtInput(p.walkerPay), make: bahtInput(p.makePrice), cost: bahtInput(p.makeCost), per: String(p.unitsPerShift), min: String(p.minUnits), on: p.enabled }), [bad, setBad] = useState<string | null>(null), [ok, setOk] = useState(false);
+  const t = m.admin, [v, setV] = useState({ th: p.name.th, en: p.name.en, price: bahtInput(p.price), pay: String(p.walkerShare), make: bahtInput(p.makePrice), cost: bahtInput(p.makeCost), per: String(p.unitsPerShift), min: String(p.minUnits), on: p.enabled }), [bad, setBad] = useState<string | null>(null), [ok, setOk] = useState(false);
   const set = (k: keyof typeof v) => (e: any) => { setOk(false); setV({ ...v, [k]: e.currentTarget.value }); };
-  const amounts = [v.price, v.pay, v.make, v.cost].map(parseBaht), whole = [v.per, v.min].map((x) => (/^\d+$/.test(x) ? +x : null));
-  const next = [...amounts, ...whole].some((x) => x === null) ? null : { ...p, name: { th: v.th, en: v.en }, price: amounts[0]!, walkerPay: amounts[1]!, makePrice: amounts[2]!, makeCost: amounts[3]!, unitsPerShift: whole[0]!, minUnits: whole[1]!, enabled: v.on };
+  const amounts = [v.price, v.make, v.cost].map(parseBaht), whole = [v.per, v.min, v.pay].map((x) => (/^\d+$/.test(x) ? +x : null));
+  const next = [...amounts, ...whole].some((x) => x === null) || whole[2]! > 100 ? null : { ...p, name: { th: v.th, en: v.en }, price: amounts[0]!, walkerShare: whole[2]!, makePrice: amounts[1]!, makeCost: amounts[2]!, unitsPerShift: whole[0]!, minUnits: whole[1]!, enabled: v.on };
   const f = (k: 'th' | 'en' | 'price' | 'pay' | 'make' | 'cost' | 'per' | 'min', label: string) => <div class="field"><label for={`${p.id}-${k}`}>{label}</label><input id={`${p.id}-${k}`} inputMode={k === 'th' || k === 'en' ? 'text' : 'decimal'} value={v[k]} onInput={set(k)} /></div>;
   return <details class="card"><summary class="row between"><span class="row"><Icon name={p.icon} /><b>{p.name[lang]}</b></span><span class="num">{baht(p.price, lang)}{!p.enabled && <> <span class="tag off">{m.map.off}</span></>}</span></summary>
     <div class="form-grid">{f('th', t.nameTh)}{f('en', t.nameEn)}{f('price', t.price)}{f('pay', t.payEach)}{f('make', t.makePrice)}{f('cost', t.makeCostEdit)}{f('per', t.perShift)}{f('min', t.minOrder)}</div>

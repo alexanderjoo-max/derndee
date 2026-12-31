@@ -13,6 +13,8 @@ All Thai text lives in `src/locales/th.json`. Please read all of it. These choic
 | "Same walk. More income." | เดินเท่าเดิม รายได้เพิ่มขึ้น | Natural as a headline? |
 | Few other ways to earn | มีทางหารายได้อื่นไม่มาก | Respectful to older and disabled sellers? |
 | "Support a walker" button | สนับสนุนคนเดิน | Sounds like hiring, not charity? |
+| "Over 75% more a day" | เพิ่มขึ้นกว่า 75% ต่อวัน | Clear and natural? |
+| "Walkers get 85% of the hand-out fee" | คนเดินได้รับ 85% ของค่าแจก | Clear that printing is not included? |
 | Coupon card with QR | การ์ดคูปอง QR | Or บัตรคูปองคิวอาร์? |
 | Tray panel | ป้ายติดแผง | Is แผง the word sellers use for the ticket tray? |
 | Pickup point | จุดรับของ | Clear to older readers? |

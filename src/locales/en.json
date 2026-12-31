@@ -38,7 +38,7 @@
       "title": "Same walk. More income.",
       "lead": "Lottery tickets are moving to phones. Many sellers are older or disabled, with few other ways to earn. Give them your cards to carry and they make more, on the same route and in the same hours.",
       "cta": "Support a walker",
-      "chart": "What a day can bring", "today": "Tickets only", "with": "Tickets and your cards", "upTo": "up to {pay}", "plus": "{pay} more",
+      "chart": "What a day can bring", "today": "Tickets only", "with": "Tickets and your cards", "upTo": "up to {pay}", "jump": "Over {n}% more a day",
       "source": "Ticket income: survey of 422 sellers, 2014",
       "stats": [
         ["1 in 4", "lottery tickets is now sold on a phone. In 2022 it was under 1 in 10.", "Lottery office, Dec 2025", "Thai PBS, 2022"],
@@ -56,7 +56,7 @@
     "tapHint": "Tap a neighbourhood to start there", "mapAlt": "Map of Bangkok's subdistricts", "openMap": "Open the map",
     "advertise": "Advertise", "advertiseText": "Pick areas, days and a budget. See the price before you talk to anyone.", "advertiseCta": "Pick your areas", "earn": "Earn while you walk", "earnText": "Carry cards on your usual route. See your full pay before you say yes. No fees, ever.", "earnCta": "Sign up to walk",
     "carryTitle": "What they can carry", "carryText": "Start with coupon cards. Every scan shows you what worked.", "from": "From {price} per {unit}", "recommended": "Best to start",
-    "splitTitle": "Where your 300 baht goes", "splitText": "One walker, one day, 200 coupon cards. Printing is extra.", "splitWalker": "to the walker", "splitUs": "runs the service",
+    "splitTitle": "Where your 300 baht goes", "splitText": "One walker, one day, 200 coupon cards. Printing is extra.", "splitWalker": "to the walker, {share}%", "splitUs": "runs the service",
     "stepsTitle": "From map to street", "steps": [["Choose areas", "Tap neighbourhoods on the map."], ["Set days and walkers", "The price updates as you go."], ["Send your artwork", "We check every ad by hand."], ["Watch the results", "Check-ins, scans and coupons used."]]
   },
   "how": {
@@ -66,7 +66,7 @@
     "promiseTitle": "What we promise walkers", "promise": ["No fees and no deposits", "No need to stop selling or change your route", "Location is noted only when you tap Start and Finish", "Businesses never see your name, phone number or photo"]
   },
   "pricing": {
-    "title": "Pricing", "lead": "Pay per piece handed out, plus printing. You see the full price before you send anything.", "calcTitle": "Try the numbers", "product": "Product", "walkers": "Walkers", "days": "Days", "walkerEarns": "Each walker earns per day", "handout": "Handing out", "making": "Printing or making", "perPiece": "Price", "minimum": "Smallest order", "perDay": "Per walker per day", "fixed": "The price on your booking is fixed once you send it.", "off": "Not available yet", "cta": "Pick your areas"
+    "title": "Pricing", "lead": "Pay per piece handed out, plus printing. Walkers get {share}% of the hand-out fee. You see the full price before you send anything.", "calcTitle": "Try the numbers", "product": "Product", "walkers": "Walkers", "days": "Days", "walkerEarns": "Each walker earns per day", "handout": "Handing out", "making": "Printing or making", "perPiece": "Price", "minimum": "Smallest order", "perDay": "Per walker per day", "fixed": "The price on your booking is fixed once you send it.", "off": "Not available yet", "cta": "Pick your areas"
   },
   "faq": {
     "title": "Questions and answers", "groups": [
@@ -146,7 +146,7 @@
     "search": "Search walkers", "personal": "Show personal details", "personalNote": "Each view is logged.", "phone": "Phone ends", "promptpay": "PromptPay ends", "mobility": "Needs", "referrer": "Signed up by", "sampleHidden": "{n} sample walkers. Showing the first {m}.", "paused": "Paused",
     "csv": "Download CSV", "markPaid": "Mark as paid", "payNote": "Pay these by hand, then mark them paid.", "ready": "Ready to pay", "waitingProof": "Waiting for proof check", "alreadyPaid": "Paid", "csvHead": ["Payout", "Walker", "PromptPay ends", "Date", "Base (THB)", "Bonus (THB)", "Total (THB)"],
     "demandText": "Areas businesses asked for, next to the walkers we have.", "asked": "Requests", "have": "Walkers", "noDemand": "No area requests yet", "requests": "Requests",
-    "products": "Products and prices", "price": "Business price, baht", "payEach": "Walker pay, baht", "makePrice": "Printing price, baht", "makeCostEdit": "Printing cost, baht", "perShift": "Per walker per day", "minOrder": "Smallest order", "on": "Available", "nameTh": "Name in Thai", "nameEn": "Name in English", "priceNote": "Changes apply to new bookings only.", "blocked": "Blocked ad categories", "payTo": "Payment details", "ppId": "PromptPay number or tax ID", "bankInfo": "Bank details", "reset": "Clear this demo", "resetSure": "Clear everything you did in this demo?", "resetYes": "Yes, clear it", "retention": "Keep location and photos for, days"
+    "products": "Products and prices", "price": "Business price, baht", "payEach": "Walker's share of the price, %", "makePrice": "Printing price, baht", "makeCostEdit": "Printing cost, baht", "perShift": "Per walker per day", "minOrder": "Smallest order", "on": "Available", "nameTh": "Name in Thai", "nameEn": "Name in English", "priceNote": "Changes apply to new bookings only.", "blocked": "Blocked ad categories", "payTo": "Payment details", "ppId": "PromptPay number or tax ID", "bankInfo": "Bank details", "reset": "Clear this demo", "resetSure": "Clear everything you did in this demo?", "resetYes": "Yes, clear it", "retention": "Keep location and photos for, days"
   },
   "notFound": { "title": "This page is not here", "text": "The link may be old or mistyped.", "home": "Go to the home page" }
 }

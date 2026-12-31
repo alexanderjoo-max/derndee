@@ -5,7 +5,7 @@ import { addDays, bangkokDate, campaignDates } from '../domain/time';
 import { filtersOf, selectionSupply, slotFor, overlaps } from '../domain/supply';
 import { cleanCode, isContact, randomCode, safeUrl } from '../domain/validate';
 import { isBot } from '../domain/scans';
-import { BLOCKED_BY_DEFAULT, PRODUCTS } from './products';
+import { BLOCKED_BY_DEFAULT, PRODUCTS, WALKER_SHARE } from './products';
 
 /** A rule the person can do something about. `code` is a key under `errors` in the locale files. */
 export class RuleError extends Error { constructor(public code: string) { super(code); } }
@@ -17,6 +17,13 @@ export const emptyState = (): State => ({
   version: 1, walkers: [], products: structuredClone(PRODUCTS), campaigns: [], assignments: [], shifts: [], stock: [], scans: [],
   coupons: [], payments: [], payouts: [], requests: [], audit: [],
   settings: { blockedCategories: [...BLOCKED_BY_DEFAULT], minWalkersShown: 3, retentionDays: 90, promptpayId: '', bankDetails: '' },
+});
+
+/** Products saved before pay became a share of the fee held an amount per piece. They move to the current share; booked campaigns keep their agreed pay. */
+export const upgradeProducts = (list: Product[]): Product[] => list.map((p) => {
+  if (Number.isInteger(p.walkerShare)) return p;
+  const { walkerPay: _, ...rest } = p as Product & { walkerPay?: number };
+  return { ...rest, walkerShare: WALKER_SHARE };
 });
 
 export const campaignOf = (s: State, cid: string): Campaign => { const c = s.campaigns.find((x) => x.id === cid); need(c, 'notFound'); return c; };
@@ -262,10 +269,10 @@ export function markPaid(s: State, ids: string[], now = new Date()): Payout[] {
   return list;
 }
 export function saveProduct(s: State, p: Product, now = new Date()) {
-  const amounts = [p.price, p.walkerPay, p.makePrice, p.makeCost, p.unitsPerShift, p.minUnits];
-  need(amounts.every((n) => Number.isInteger(n) && n >= 0) && p.unitsPerShift > 0, 'amount'); need(p.name.th.trim() && p.name.en.trim(), 'name');
+  const amounts = [p.price, p.walkerShare, p.makePrice, p.makeCost, p.unitsPerShift, p.minUnits];
+  need(amounts.every((n) => Number.isInteger(n) && n >= 0) && p.unitsPerShift > 0 && p.walkerShare <= 100, 'amount'); need(p.name.th.trim() && p.name.en.trim(), 'name');
   const at = s.products.findIndex((x) => x.id === p.id); need(at >= 0, 'notFound');
-  s.products[at] = p; log(s, now, 'product.changed', p.id, `${p.price}/${p.walkerPay}`);
+  s.products[at] = p; log(s, now, 'product.changed', p.id, `${p.price}/${p.walkerShare}%`);
 }
 export function saveSettings(s: State, patch: Partial<State['settings']>, now = new Date()) { Object.assign(s.settings, patch); log(s, now, 'settings.changed', Object.keys(patch).join(',')); }
 

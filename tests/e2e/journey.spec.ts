@@ -7,7 +7,7 @@ test('one whole campaign: offer, accept, walk, scan, redeem, prove', async ({ pa
   test.setTimeout(120_000);
   const mine = await offered(page);
   // The walker sees exact pay before saying yes, then accepts.
-  await page.goto('en/work/'); await expect(page.locator('.offer-pay')).toContainText('150 THB'); await expect(page.locator('.offer-pay')).toContainText('5 THB');
+  await page.goto('en/work/'); await expect(page.locator('.offer-pay')).toContainText('255 THB'); await expect(page.locator('.offer-pay')).toContainText('5 THB');
   await page.getByRole('button', { name: 'Accept' }).click(); await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
   // The other two are accepted from the admin page; then the campaign is scheduled.
   await openCampaign(page);
@@ -22,7 +22,7 @@ test('one whole campaign: offer, accept, walk, scan, redeem, prove', async ({ pa
   const code = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('derndee-state-v1')!); const x = s.shifts.find((y: any) => y.status === 'started'); return s.assignments.find((a: any) => a.id === x.assignmentId).code; });
   await page.getByLabel('How many are left?').fill('999'); await page.getByRole('button', { name: 'Finish', exact: true }).click(); await expect(page.getByRole('alert').first()).toContainText('how many are left');
   await page.getByLabel('How many are left?').fill('12'); await page.getByRole('button', { name: 'Finish', exact: true }).click();
-  await page.getByRole('button', { name: 'Money' }).click(); await expect(page.locator('.earn')).toContainText('150 THB');
+  await page.getByRole('button', { name: 'Money' }).click(); await expect(page.locator('.earn')).toContainText('255 THB');
   // A customer scans, gets one coupon however often they scan, and it works once.
   await page.goto(`r/${code}`); await expect(page).toHaveURL(/\/r\/\?c=/); const coupon = await page.locator('[data-code]').getAttribute('data-code');
   await page.reload(); await expect(page.locator('[data-code]')).toHaveAttribute('data-code', coupon!);
@@ -36,8 +36,8 @@ test('one whole campaign: offer, accept, walk, scan, redeem, prove', async ({ pa
   await expect(tile('Handed out')).toHaveText('188'); await expect(tile('People who scanned')).toHaveText('1'); await expect(tile('Coupons used')).toHaveText('1'); await expect(tile('Cost per coupon used')).toHaveText('1,380 THB');
   await page.getByText('See as a table').click(); await expect(page.locator('.chart td').last()).not.toBeEmpty();
   expect(await page.locator('main').innerText()).not.toMatch(/Sample walker/); // a business never sees who walked
-  // The walker is owed 150 for the shift and 5 for the coupon. Pay it, and the walker sees it.
-  await page.goto('en/admin/'); await tab(page, 'Payouts'); const row = page.locator('tr', { hasText: '155.00' }); await expect(row).toHaveCount(1);
+  // The walker is owed 255 for the shift and 5 for the coupon. Pay it, and the walker sees it.
+  await page.goto('en/admin/'); await tab(page, 'Payouts'); const row = page.locator('tr', { hasText: '260.00' }); await expect(row).toHaveCount(1);
   const file = page.waitForEvent('download'); await page.getByRole('button', { name: 'Download CSV' }).click(); expect((await file).suggestedFilename()).toMatch(/derndee-payouts-.*\.csv/);
   await row.getByRole('button', { name: 'Mark as paid' }).click(); await page.goto('en/work/'); await page.getByRole('button', { name: 'Money' }).click(); await expect(page.locator('.picked')).toContainText('Paid');
   // Run again opens the same plan at the price step, with a fresh date.

@@ -57,7 +57,8 @@ export interface Product {
   unit: 'piece' | 'day' | 'response';
   grams: number;
   price: Satang;
-  walkerPay: Satang;
+  /** Percent of the hand-out fee that goes to the walker. Printing and making are left out. */
+  walkerShare: number;
   /** What the business pays for printing or making, and what it costs us. */
   makePrice: Satang;
   makeCost: Satang;

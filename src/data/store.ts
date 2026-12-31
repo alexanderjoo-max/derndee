@@ -2,7 +2,7 @@ import { useEffect, useReducer } from 'preact/hooks';
 import type { Area, State } from '../domain/types';
 import type { Geometry } from '../domain/geo';
 import { asset } from '../lib/paths';
-import { applyRetention, emptyState, RuleError } from './actions';
+import { applyRetention, emptyState, RuleError, upgradeProducts } from './actions';
 import { clearImages, deleteImages, tidyImages } from './images';
 
 /**
@@ -28,6 +28,7 @@ function build(): State {
   try { const p = raw && JSON.parse(raw); if (p?.version === 1) saved = p; } catch { /* unreadable: start clean */ }
   const s: State = saved ? { ...emptyState(), ...saved } : emptyState();
   delete (s as Saved).removed;
+  s.products = upgradeProducts(s.products);
   return s;
 }
 

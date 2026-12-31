@@ -12,7 +12,7 @@ describe('one full campaign, booking to payout', () => {
     ok(s, c.id, 500);
     expect(c.state).toBe('matching');
     const jobs = ['w1', 'w2', 'w3'].map((w) => act.offerJob(s, c.id, w, 'A', NOW));
-    expect(jobs[0].pay).toBe(30000);
+    expect(jobs[0].pay).toBe(51000);
     jobs.forEach((j) => act.answerJob(s, j.id, true, NOW));
     expect(c.state).toBe('scheduled');
     const { coupon } = act.recordScan(s, jobs[0].code, phone('p1'), NOW);
@@ -28,6 +28,12 @@ describe('one full campaign, booking to payout', () => {
 });
 
 describe('booking rules', () => {
+  it('moves products saved with the old pay to the current share', () => {
+    const { walkerShare: _, ...old } = setup().products[0];
+    const [p] = act.upgradeProducts([{ ...old, price: 200, walkerPay: 75 } as any]);
+    expect(p).toMatchObject({ price: 200, walkerShare: 85 }); expect(p).not.toHaveProperty('walkerPay');
+  });
+  it('refuses a walker share over 100%', () => { const s = setup(); expect(() => act.saveProduct(s, { ...s.products[0], walkerShare: 101 }, NOW)).toThrow('amount'); });
   it('keeps old prices when a product changes', () => {
     const { s, c } = booked();
     act.saveProduct(s, { ...s.products[0], price: 999 }, NOW);
@@ -85,7 +91,7 @@ describe('fair to walkers', () => {
     act.answerJob(s, act.offerJob(s, c.id, 'w1', 'A', NOW).id, true, NOW);
     ['w2', 'w3'].forEach((w) => act.answerJob(s, act.offerJob(s, c.id, w, 'A', NOW).id, true, NOW));
     act.startShift(s, s.shifts[0].id, {}, NOW); act.finishShift(s, s.shifts[0].id, {}, 200, NOW);
-    expect(s.payouts[0].base).toBe(15000);
+    expect(s.payouts[0].base).toBe(25500);
   });
   it('replaces someone who drops out and goes back to matching', () => {
     const { s, c } = booked(4); ok(s, c.id);

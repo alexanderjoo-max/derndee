@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { messages } from '../../lib/i18n';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang, m = messages(lang).faq;
+---
+<Base lang={lang} name="faq" path="faq">
+  <div class="wrap"><div class="page-head"><h1>{m.title}</h1></div>
+    <div class="cols">{m.groups.map(([t, list]) => <section><h2>{t}</h2>{(list as string[][]).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>)}</div>
+  </div>
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; } h2 { margin-bottom: 0.75rem; } details { background: var(--paper); border-radius: var(--r-m); margin-bottom: 0.6rem; } summary { cursor: pointer; padding: 1rem 1.25rem; font: 500 var(--t-m)/1.5 var(--display); min-height: var(--tap); } details p { padding: 0 1.25rem 1.25rem; } @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brand } from '../../config/brand';
+import { messages } from '../../lib/i18n';
+import { page } from '../../lib/paths';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang, m = messages(lang), c = m.contact, s = brand.support;
+const ways = [s.lineId && [c.line, `https://line.me/R/ti/p/${encodeURIComponent(s.lineId)}`, s.lineId], s.email && [c.email, `mailto:${s.email}`, s.email], s.phone && [c.phone, `tel:${s.phone}`, s.phone]].filter(Boolean) as string[][];
+---
+<Base lang={lang} name="contact" path="contact">
+  <div class="wrap"><div class="page-head"><h1>{c.title}</h1><p>{c.lead}</p></div>
+    {ways.length ? <ul class="stack">{ways.map(([t, href, v]) => <li class="card"><h2>{t}</h2><a href={href}>{v}</a></li>)}</ul> : <p class="note">{c.soon}</p>}
+    <div class="two"><section class="card stack"><h2>{c.bizTitle}</h2><p>{c.bizText}</p><p><a class="btn" href={page(lang, 'map')}>{m.home.openMap}</a></p></section><section class="card stack"><h2>{c.walkTitle}</h2><p>{c.walkText}</p><p><a class="btn ink" href={page(lang, 'walk')}>{m.home.earnCta}</a></p></section></div>
+  </div>
+</Base>
+<style>.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-top: 1rem; }</style>

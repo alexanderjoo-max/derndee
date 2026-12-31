@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/app.css';
+import Admin from '../../components/Admin';
+import { MODE } from '../../config/brand';
+import { pick } from '../../lib/i18n';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+// Left out of the live build: a static site cannot protect an admin page.
+export const getStaticPaths = () => (MODE === 'demo' ? langPaths() : []);
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} name="admin" path="admin" hidden>
+  <Admin client:only="preact" lang={lang} m={pick(lang, 'common', 'errors', 'admin', 'days', 'daysLong', 'states', 'units', 'categories', 'map', 'biz')} />
+</Base>

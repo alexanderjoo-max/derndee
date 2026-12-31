@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/app.css';
+import SignUp from '../../components/SignUp';
+import { messages, pick } from '../../lib/i18n';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang, t = messages(lang).walk;
+---
+<Base lang={lang} name="assist" path="assist" hidden>
+  <div class="ask"><p class="note"><strong>{t.assistTitle}.</strong> {t.assistLead}</p></div>
+  <SignUp client:only="preact" assisted lang={lang} m={pick(lang, 'common', 'errors', 'walk', 'days', 'daysLong', 'handoff', 'map', 'work')} />
+</Base>

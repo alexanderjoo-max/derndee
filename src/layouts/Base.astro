@@ -1,0 +1,74 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { brand, MODE } from '../config/brand';
+import { messages, type Messages } from '../lib/i18n';
+import { asset, page } from '../lib/paths';
+import Icon from '../components/Icon';
+import type { Lang } from '../domain/types';
+
+interface Props { lang: Lang; name: keyof Messages['meta']; path: string; bare?: boolean; hidden?: boolean }
+const { lang, name, path, bare = false, hidden = false } = Astro.props;
+const m = messages(lang), c = m.common;
+const [title, desc] = m.meta[name] as [string, string];
+const other: Lang = lang === 'th' ? 'en' : 'th';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const demo = MODE === 'demo';
+const nav = [['map', c.map], ['how', c.how], ['pricing', c.pricing], ['faq', c.faq], ['walk', c.walk]] as const;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  {(demo || hidden) && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={abs(page(lang, path))} />
+  <link rel="alternate" hreflang="th" href={abs(page('th', path))} />
+  <link rel="alternate" hreflang="en" href={abs(page('en', path))} />
+  <link rel="alternate" hreflang="x-default" href={abs(page('th', path))} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" />
+  <meta property="og:url" content={abs(page(lang, path))} /><meta property="og:image" content={abs(asset('icons/share.png'))} /><meta property="og:locale" content={lang === 'th' ? 'th_TH' : 'en_GB'} />
+  <meta name="theme-color" content={demo ? '#FFC33D' : '#FFF6E9'} />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" /><link rel="icon" href={asset('icons/icon-32.png')} sizes="32x32" />
+  <link rel="apple-touch-icon" href={asset('icons/icon-180.png')} />
+  <link rel="manifest" href={asset(`manifest-${lang}.webmanifest`)} />
+</head>
+<body class={bare ? 'bare' : ''} data-base={import.meta.env.BASE_URL}>
+  <a class="skip" href="#main">{c.skip}</a>
+  {demo && (
+    <aside class="demo-bar"><div class="wrap"><span data-short={c.demoTag}>{c.demoText}</span>
+      <nav aria-label={c.tryAs}><span class="row" style="gap:.4rem">{c.tryAs}</span><a href={page(lang, 'map')}>{c.business}</a><a href={page(lang, 'work')}>{c.walker}</a><a href={page(lang, 'admin')}>{c.admin}</a></nav></div></aside>
+  )}
+  <header class="site-head"><div class="wrap">
+    <a class="logo" href={page(lang)}><img src={asset(brand.logo)} width="164" height="46" alt={`${brand.name} ${brand.nameTh}`} /></a>
+    <nav id="nav" aria-label={c.navLabel}>{nav.map(([p, t]) => <a href={page(lang, p)} aria-current={p === path ? 'page' : undefined}>{t}</a>)}</nav>
+    <a class="lang" href={page(other, path)} lang={other} hreflang={other} data-lang={other}>{c.switchLang}</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label={c.menu}><Icon name="menu" /></button>
+  </div></header>
+  <main id="main" tabindex="-1"><slot /></main>
+  {!bare && (
+    <footer class="site-foot dark"><div class="wrap stack-l">
+      <div class="cols">
+        <div class="stack"><a class="logo" href={page(lang)}><img src={asset(brand.logo)} width="171" height="48" alt={brand.name} loading="lazy" /></a><p>{c.footLine}</p></div>
+        <ul><li><a href={page(lang, 'map')}>{c.map}</a></li><li><a href={page(lang, 'campaigns')}>{c.campaigns}</a></li><li><a href={page(lang, 'redeem')}>{c.redeem}</a></li><li><a href={page(lang, 'pricing')}>{c.pricing}</a></li></ul>
+        <ul><li><a href={page(lang, 'walk')}>{c.walk}</a></li>{demo && <li><a href={page(lang, 'work')}>{c.work}</a></li>}<li><a href={page(lang, 'assist')}>{c.assist}</a></li><li><a href={page(lang, 'how')}>{c.how}</a></li></ul>
+        <ul><li><a href={page(lang, 'faq')}>{c.faq}</a></li><li><a href={page(lang, 'contact')}>{c.contact}</a></li><li><a href={page(lang, 'privacy')}>{c.privacy}</a></li><li><a href={page(lang, 'terms')}>{c.terms}</a></li></ul>
+      </div>
+      <p class="small">{c.mapCredit}</p>
+    </div></footer>
+  )}
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.menu'), nav = document.getElementById('nav');
+    btn?.addEventListener('click', () => btn.setAttribute('aria-expanded', String(nav!.classList.toggle('open'))));
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => {
+      try { localStorage.setItem('derndee-lang', a.dataset.lang!); } catch { /* private mode */ }
+      a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; // stay on the same page and item
+    }));
+    if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => navigator.serviceWorker.register(document.body.dataset.base!.replace(/\/?$/, '/') + 'sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { messages } from '../../lib/i18n';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang, m = messages(lang).legal;
+const parts = m.terms;
+---
+<Base lang={lang} name="terms" path="terms">
+  <div class="wrap"><div class="page-head"><h1>{m.termsTitle}</h1></div><div class="prose"><p class="note"><strong>{m.draft}</strong></p>{parts.map(([t, d]) => <><h2>{t}</h2><p>{d}</p></>)}</div></div>
+</Base>

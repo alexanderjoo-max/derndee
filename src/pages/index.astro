@@ -1,0 +1,17 @@
+---
+import { asset, page } from '../lib/paths';
+import { brand, MODE } from '../config/brand';
+import { messages } from '../lib/i18n';
+const [title, desc] = messages('th').meta.home;
+---
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{title}</title><meta name="description" content={desc} />
+{MODE === 'demo' && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={new URL(page('th'), Astro.site).href} /><link rel="icon" href={asset('icons/icon.svg')} />
+<noscript><meta http-equiv="refresh" content={`0;url=${page('th')}`} /></noscript></head>
+<body data-th={page('th')} data-en={page('en')}><p><a href={page('th')}>{brand.nameTh}</a> <a href={page('en')}>{brand.name}</a></p>
+<script>
+  let l: string | null = null; try { l = localStorage.getItem('derndee-lang'); } catch { /* private mode */ }
+  l ??= (navigator.languages ?? [navigator.language]).find((x) => /^(th|en)/i.test(x))?.slice(0, 2).toLowerCase() ?? 'en';
+  location.replace(document.body.dataset[l === 'th' ? 'th' : 'en']!);
+</script></body></html>

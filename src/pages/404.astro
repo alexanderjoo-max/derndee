@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { messages } from '../lib/i18n';
+import { page } from '../lib/paths';
+const th = messages('th').notFound, en = messages('en').notFound;
+---
+<Base lang="th" name="notFound" path="" hidden>
+  <div class="wrap page-head"><h1>{th.title}</h1><p>{th.text}</p><p lang="en">{en.title}. {en.text}</p><p class="row"><a class="btn" href={page('th')}>{th.home}</a><a class="btn plain" href={page('en')} lang="en">{en.home}</a></p></div>
+</Base>
+<script>
+  // GitHub Pages has no server, so short links are resolved here: /r/CODE for QR scans, /walk and /map for print.
+  const base = document.body.dataset.base!.replace(/\/$/, ''), path = location.pathname.slice(base.length);
+  let l = 'th'; try { l = localStorage.getItem('derndee-lang') ?? 'th'; } catch { /* private mode */ }
+  if (l !== 'en') l = 'th';
+  const qr = /^\/r\/([A-Za-z0-9]{4,12})\/?$/.exec(path), short = /^\/(walk|map|redeem|how|faq|pricing)\/?$/.exec(path);
+  if (qr) location.replace(`${base}/${l}/r/?c=${qr[1]}`);
+  else if (short) location.replace(`${base}/${short[1] === 'walk' ? 'th' : l}/${short[1]}/`);
+</script>

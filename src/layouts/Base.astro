@@ -19,6 +19,11 @@ const demo = MODE === 'demo';
 // Without a server, messages to the team are the only way a live request arrives.
 if (!demo && !brand.support.email && !brand.support.lineId) throw new Error('Live build stopped: set an email or LINE ID under support in src/config/brand.ts, or no request can reach you.');
 const nav = [['map', c.map], ['how', c.how], ['pricing', c.pricing], ['faq', c.faq], ['walk', c.walk]] as const;
+const groups: [string, [string, string][]][] = [
+  [m.how.bizTitle, [['map', c.map], ['pricing', c.pricing], ['campaigns', c.campaigns], ['redeem', c.redeem]]],
+  [m.how.walkTitle, [['walk', c.walk], ...(demo ? [['work', c.work] as [string, string]] : []), ['assist', c.assist]]],
+  [c.help, [['how', c.how], ['faq', c.faq], ['contact', c.contact]]],
+];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -54,14 +59,12 @@ const nav = [['map', c.map], ['how', c.how], ['pricing', c.pricing], ['faq', c.f
   </div></header>
   <main id="main" tabindex="-1"><slot /></main>
   {!bare && (
-    <footer class="site-foot dark"><div class="wrap stack-l">
-      <div class="cols">
-        <div class="stack"><a class="logo" href={page(lang)}><img src={asset(brand.logo)} width="171" height="48" alt={brand.name} loading="lazy" /></a><p>{c.footLine}</p></div>
-        <ul><li><a href={page(lang, 'map')}>{c.map}</a></li><li><a href={page(lang, 'campaigns')}>{c.campaigns}</a></li><li><a href={page(lang, 'redeem')}>{c.redeem}</a></li><li><a href={page(lang, 'pricing')}>{c.pricing}</a></li></ul>
-        <ul><li><a href={page(lang, 'walk')}>{c.walk}</a></li>{demo && <li><a href={page(lang, 'work')}>{c.work}</a></li>}<li><a href={page(lang, 'assist')}>{c.assist}</a></li><li><a href={page(lang, 'how')}>{c.how}</a></li></ul>
-        <ul><li><a href={page(lang, 'faq')}>{c.faq}</a></li><li><a href={page(lang, 'contact')}>{c.contact}</a></li><li><a href={page(lang, 'privacy')}>{c.privacy}</a></li><li><a href={page(lang, 'terms')}>{c.terms}</a></li></ul>
+    <footer class="site-foot"><div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand"><a href={page(lang)}><img src={asset(brand.logo)} width="121" height="34" alt={brand.name} loading="lazy" /></a><p>{c.footLine}</p></div>
+        {groups.map(([title, links]) => <div><h2>{title}</h2><ul>{links.map(([to, text]) => <li><a href={page(lang, to)} aria-current={to === path ? 'page' : undefined}>{text}</a></li>)}</ul></div>)}
       </div>
-      <p class="small">{c.mapCredit}</p>
+      <div class="foot-end"><p>{c.mapCredit}</p><ul><li><a href={page(lang, 'privacy')}>{c.privacy}</a></li><li><a href={page(lang, 'terms')}>{c.terms}</a></li></ul></div>
     </div></footer>
   )}
   <script>

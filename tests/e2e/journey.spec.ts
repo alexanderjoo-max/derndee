@@ -43,7 +43,7 @@ test('one whole campaign: offer, accept, walk, scan, redeem, prove', async ({ pa
   // Run again opens the same plan at the price step, with a fresh date.
   await page.goto(mine); await page.getByRole('button', { name: 'Run again' }).click(); await expect(page.locator('[data-total]')).toHaveAttribute('data-total', String(600 * 230));
   // Codes mean nothing in someone else's browser.
-  const other = await (await browser.newContext({ locale: 'en-GB' })).newPage(); await other.goto(new URL(`en/r/?c=${code}`, page.url().split('/en/')[0] + '/').href); await expect(other.getByRole('heading')).toContainText('not active'); await other.context().close();
+  const other = await (await browser.newContext({ locale: 'en-GB' })).newPage(); await other.goto(new URL(`en/r/?c=${code}`, page.url().split('/en/')[0] + '/').href); await expect(other.locator('main').getByRole('heading')).toContainText('not active'); await other.context().close();
 });
 
 test('saying no costs a walker nothing, and dropping out reopens matching', async ({ page }) => {

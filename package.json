@@ -15,12 +15,13 @@
     "test": "vitest run",
     "test:e2e": "npm run build && PUBLIC_SUPPORT_EMAIL=team@example.com npm run build:live && playwright test",
     "icons": "node scripts/icons.mjs",
+    "share": "node scripts/share.mjs",
     "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
+    "@fontsource/ibm-plex-sans-thai": "^6.0.0",
     "@fontsource/ibm-plex-sans-thai-looped": "^6.0.0",
-    "@fontsource/mitr": "^6.0.2",
     "astro": "^7.5.5",
     "maplibre-gl": "^6.23.1",
     "preact": "^11.3.0",

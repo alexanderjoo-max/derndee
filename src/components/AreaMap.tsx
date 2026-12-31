@@ -51,7 +51,7 @@ export default function AreaMap(p: Props) {
           const under = m.getStyle().layers.find((l) => l.type === 'symbol')?.id;
           const s = (k: string) => ['boolean', ['feature-state', k], false] as any;
           m.addLayer({ id: 'fill', type: 'fill', source: 'areas', paint: {
-            'fill-color': ['case', s('on'), '#1F1B3A', ['step', ['number', ['feature-state', 'n'], 0], '#FFF6E9', 1, SHADES[0], STEPS[0], SHADES[1], STEPS[1], SHADES[2], STEPS[2], SHADES[3]]],
+            'fill-color': ['case', s('on'), '#1F1B3A', ['step', ['number', ['feature-state', 'n'], 0], '#FFFFFF', 1, SHADES[0], STEPS[0], SHADES[1], STEPS[1], SHADES[2], STEPS[2], SHADES[3]]],
             'fill-opacity': ['case', s('dim'), 0.12, s('on'), 0.72, 0.74] } }, under);
           m.addLayer({ id: 'hatch', type: 'fill', source: 'areas', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'fill-pattern': 'hatch' } }, under);
           m.addLayer({ id: 'line', type: 'line', source: 'areas', paint: { 'line-color': '#1F1B3A', 'line-opacity': ['case', s('on'), 1, 0.35], 'line-width': ['case', s('on'), 3, 1] } }, under);

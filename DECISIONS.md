@@ -3,6 +3,8 @@
 ## Made by the owner
 - 31 Dec 2026: run on GitHub, no Rails, no Render. Finish without stopping for approval. Use the supplied logo
 
+- 31 Dec 2026: white space, pops of colour and hand-drawn characters, mostly women. Then: less playful, a more serious typeface. **A serious site with hints of cartoon, not the other way round.** This replaces the cream design
+
 ## Money, privacy and legal: please confirm
 The brief says to ask about these. The owner asked not to be prompted, so each uses the cautious option and is easy to change.
 
@@ -32,7 +34,9 @@ The brief says to ask about these. The owner asked not to be prompted, so each u
 - **Fraud flags:** 20 scans in 10 minutes on one code, 5 from one phone, or any scan over 5 km away. For a person to look at, never automatic
 - **"Listen" buttons** use the phone's own Thai voice, which reads the real text, instead of silent placeholder files. Recordings can replace it
 - **Dates** use the Western year in Thai too, to avoid mix-ups with payment slips
-- **Type:** Mitr for headings to match the logo. IBM Plex Sans Thai Looped for text, because looped letters are easier for older readers
+- **Characters:** drawn from scratch in code, inspired by the owner's reference. The stock picture itself is watermarked and unlicensed, so it is not used or traced. Mostly women, a range of ages, one man, one wheelchair user. Trays hold plain slips, because the brief rules out lottery ticket artwork
+- **Movement:** one short wave and sections easing into place once. Nothing loops, and it follows the phone's reduced motion setting
+- **Type:** IBM Plex Sans Thai for headings and buttons: sober, clear in both languages, and from the same family as the text. IBM Plex Sans Thai Looped for text, because looped letters are easier for older readers
 - **Icon:** `derndee-icon.svg` was not supplied, so the app icon is the pin lifted unchanged from the logo
 - **Search engines** are told not to index the demo
 - **Publishing:** `npm run deploy` builds, checks and pushes to the `gh-pages` branch. A plain push to `main` does not change the live site, because the GitHub login on this computer may not add automatic workflows

@@ -8,6 +8,7 @@ import { baht, day, fill, num, stamp } from '../lib/format';
 import { asset, page } from '../lib/paths';
 import { brand } from '../config/brand';
 import Icon from './Icon';
+import Seller from './Seller';
 import { Dialog, download, Err, Gate, Img, Listen, PickImage, Qr, Sure, whereAmI, type Base } from './ui';
 
 type P = Base<'work' | 'days' | 'walk' | 'units'>;
@@ -28,7 +29,7 @@ export default function Work({ lang, m }: P) {
   if (w) shown.current = w.id;
   const run = (f: (s: State) => void) => { const e = change(f); setErr(e); if (w) localStorage.setItem(WHO, w.id); return !e; };
   if (gone) return <div class="ask stack"><Icon name="check" size={64} /><h1>{t.deleted}</h1></div>;
-  if (!w) return <div class="ask stack"><h1>{t.none}</h1><p>{t.noneText}</p><a class="btn big" href={page(lang, 'walk')}>{t.signup}</a></div>;
+  if (!w) return <div class="ask stack"><div class="cheer"><Seller kind="bucket" right="wave" /></div><h1>{t.none}</h1><p>{t.noneText}</p><a class="btn big" href={page(lang, 'walk')}>{t.signup}</a></div>;
   const pick = (id: string) => { setWho(id); setErr(null); localStorage.setItem(WHO, id); };
   return <div class="ask work"><div class="field who"><label for="who">{t.whoHint}</label><select id="who" value={w.id} onChange={(e) => pick(e.currentTarget.value)}>{people.map((x) => <option value={x.id}>{x.name}</option>)}</select></div>
     <div class="row between"><h1>{t.title}</h1><button class="btn ink big" onClick={() => setHelp(true)}><Icon name="help" />{t.help}</button></div>

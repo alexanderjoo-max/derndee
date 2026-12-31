@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/app.css';
 import Icon from '../../components/Icon';
+import Seller from '../../components/Seller';
 import SignUp from '../../components/SignUp';
 import { MODE } from '../../config/brand';
 import { messages, pick } from '../../lib/i18n';
@@ -16,10 +17,10 @@ const lang = Astro.params.lang as Lang, t = messages(lang).walk;
 ---
 <Base lang={lang} name="walk" path="walk">
   <section id="intro" class="wrap intro">
-    <div class="stack"><h1>{t.title}</h1><p class="lead">{t.lead}</p><ul class="points">{t.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+    <div class="stack"><h1>{lang === 'th' ? t.title.split(' ').map((p) => <><span class="whole">{p}</span>{' '}</>) : t.title}</h1><p class="lead">{t.lead}</p><ul class="points">{t.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
       <p class="row"><button class="btn big" id="go">{t.start}</button><span class="muted">{t.takes}</span></p>
       {MODE === 'demo' && <p>{t.have} <a href={page(lang, 'work')}>{t.open}</a></p>}</div>
-    <p class="eg">{fill(t.example, { pay: baht(quote(PRODUCTS[0], 1, 1).payPerShift, lang) })}</p>
+    <div class="stage"><div class="star"><Seller kind="auntie" right="wave" uid="-s" /></div><p class="eg">{fill(t.example, { pay: baht(quote(PRODUCTS[0], 1, 1).payPerShift, lang) })}</p></div>
   </section>
   <div id="form" hidden><SignUp client:only="preact" lang={lang} m={pick(lang, 'common', 'errors', 'walk', 'days', 'daysLong', 'handoff', 'map', 'work')} /></div>
 </Base>
@@ -30,5 +31,5 @@ const lang = Astro.params.lang as Lang, t = messages(lang).walk;
 </script>
 <style>
   .intro { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: center; padding-block: 2.5rem; } h1 { font-size: var(--t-hero); } .lead { font-size: var(--t-xl); } .points { font-size: var(--t-l); margin-block: 0.75rem; }
-  .eg { background: var(--marigold); border-radius: var(--r-l); padding: clamp(1.5rem, 4vw, 3rem); font: 500 var(--t-2xl)/1.4 var(--display); } @media (max-width: 760px) { .intro { grid-template-columns: 1fr; padding-top: 1rem; } }
+  .stage { background: var(--marigold); border-radius: var(--r-l); overflow: hidden; } .star { width: 62%; margin: 2rem auto -1.5rem; } .eg { position: relative; background: var(--ink); color: #fff; padding: 1.1rem 1.5rem; font: 600 var(--t-l)/1.45 var(--display); } @media (max-width: 760px) { .intro { grid-template-columns: 1fr; padding-top: 1rem; } .star { width: 52%; } }
 </style>

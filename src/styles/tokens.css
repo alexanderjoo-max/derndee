@@ -1,27 +1,30 @@
-/* Design tokens. Brand colours come from the owner; the rest support them.
-   Contrast on cream: ink 15.0, rust 6.0, leaf 5.6. Ink on orange 4.9. White on orange is only 3.5, so it is never used for small text. */
+/* Design tokens. White page, sober type, thin lines, and a few flat blocks of strong colour.
+   Contrast on white: ink 16.5, rust 6.1, leaf 6.0. Ink on pink 8.6, on sky 8.6, on marigold 10.3, on orange 4.6. White on orange is only 3.5, so it is never used for small text. */
 :root {
   --orange: #F04E23;
   --ink: #1F1B3A;
-  --cream: #FFF6E9;
+  --cream: #FFFFFF;       /* the page. Kept its first name so nothing else had to change */
   --rust: #B5330F;       /* orange, darkened for small text */
   --marigold: #FFC33D;   /* market parasol */
   --leaf: #14705A;       /* money, done, approved */
   --leaf-soft: #D8EFE4;
-  --peach: #FFE1CC;
+  --peach: #FFE9DB;
+  --pink: #FF9EC4; --pink-soft: #FFE3EE;
+  --sky: #7CC4EC; --sky-soft: #DDF0FB;
+  --sun-soft: #FFF0C7;
   --paper: #FFFFFF;
-  --ink-2: #57526F;      /* secondary text, 6.9 on cream */
-  --line: #E4D8C6;
+  --ink-2: #57526F;      /* secondary text, 7.4 on white */
+  --line: #E4DFEA;
 
-  --display: 'Mitr', 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
+  --display: 'IBM Plex Sans Thai', 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
   --body: 'IBM Plex Sans Thai Looped', 'Noto Sans Thai Looped', system-ui, sans-serif;
 
   --t-s: 0.9375rem; --t-m: 1.0625rem; --t-l: 1.25rem; --t-xl: 1.625rem;
-  --t-2xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
-  --t-hero: clamp(2.35rem, 1.3rem + 4.6vw, 4.75rem);
+  --t-2xl: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem);
+  --t-hero: clamp(2.35rem, 1.5rem + 3vw, 3.75rem);
 
-  /* The logo is drawn with one thick, round line. Corners, icons and route lines use the same roundness. */
-  --r-s: 10px; --r-m: 18px; --r-l: 30px; --r-pill: 999px;
+  --r-s: 8px; --r-m: 12px; --r-l: 16px; --r-pill: 999px;
+  --edge: 1px solid #C9C3D3;
   --tap: 48px;
   --wrap: 1180px;
 }

@@ -20,7 +20,7 @@ const sides = [[h.bizTitle, h.biz, 'shop', 'map', m.home.advertiseCta], [h.walkT
   </div>
 </Base>
 <style>
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } section { border-radius: var(--r-l); padding: clamp(1.5rem, 4vw, 2.5rem); } .white { background: var(--paper); } .sun { background: var(--marigold); } h2 { display: flex; gap: 0.6rem; align-items: center; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } section { border-radius: var(--r-l); padding: clamp(1.5rem, 4vw, 2.5rem); } .white { background: var(--sky-soft); } .sun { background: var(--marigold); } h2 { display: flex; gap: 0.6rem; align-items: center; }
   ol { margin-block: 1.75rem 0.5rem; } li { position: relative; } ol li { padding: 0 0 1.5rem 2.75rem; } ol li::before { content: ''; position: absolute; left: 5px; top: 0.4rem; bottom: -0.4rem; width: 10px; background: var(--orange); } .sun ol li::before { background: var(--ink); } ol li:last-child::before { display: none; } ol li::after { content: ''; position: absolute; left: -2px; top: 0.2rem; width: 24px; height: 24px; border-radius: 50%; border: 7px solid var(--orange); background: var(--paper); } .sun ol li::after { border-color: var(--ink); background: var(--marigold); }
   .promise { background: var(--ink); color: var(--cream); margin-top: 1rem; } .promise ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 2rem; margin-top: 1.25rem; font-size: var(--t-l); } .promise li { display: flex; gap: 0.7rem; } .promise :global(.icon) { color: var(--marigold); margin-top: 0.15em; }
   @media (max-width: 760px) { .two, .promise ul { grid-template-columns: 1fr; } }

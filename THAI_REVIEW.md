@@ -6,7 +6,8 @@ All Thai text lives in `src/locales/th.json`. Please read all of it. These choic
 |---|---|---|
 | Name for walkers | คนเดิน | Respectful and clear? Alternatives: ผู้ขายสลาก, นักเดิน, พี่คนเดิน |
 | "Earn while you walk" | เดินไป มีรายได้เพิ่ม | Natural as a headline? |
-| Home headline | ฝากใบปลิวไปกับคนที่เดินอยู่แล้ว | Warm enough for a shop owner? |
+| Home headline | ไม่มีใครรู้จักกรุงเทพฯ ดีเท่าคนเดิน | Does คนเดิน read as the sellers here? |
+| "Her route. Her rules." | เส้นทางของเธอ เธอเลือกเอง | Proud, without sounding like a slogan? |
 | Coupon card with QR | การ์ดคูปอง QR | Or บัตรคูปองคิวอาร์? |
 | Tray panel | ป้ายติดแผง | Is แผง the word sellers use for the ticket tray? |
 | Pickup point | จุดรับของ | Clear to older readers? |

@@ -12,5 +12,5 @@ const lang = Astro.params.lang as Lang, m = messages(lang).faq;
   </div>
 </Base>
 <style>
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; } h2 { margin-bottom: 0.75rem; } details { background: var(--paper); border-radius: var(--r-m); margin-bottom: 0.6rem; } summary { cursor: pointer; padding: 1rem 1.25rem; font: 500 var(--t-m)/1.5 var(--display); min-height: var(--tap); } details p { padding: 0 1.25rem 1.25rem; } @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; } h2 { margin-bottom: 0.75rem; } details { border: var(--edge); background: var(--paper); border-radius: var(--r-m); margin-bottom: 0.6rem; } summary { cursor: pointer; padding: 1rem 1.25rem; font: 500 var(--t-m)/1.5 var(--display); min-height: var(--tap); } details p { padding: 0 1.25rem 1.25rem; } @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 </style>

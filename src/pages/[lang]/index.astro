@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon';
-import { Qr } from '../../components/ui';
-import { brand } from '../../config/brand';
+import Seller from '../../components/Seller';
+import Thing from '../../components/Thing';
 import { messages } from '../../lib/i18n';
 import { page } from '../../lib/paths';
 import { cityPaths, langPaths } from '../../lib/city';
@@ -16,39 +16,50 @@ const m = messages(lang), h = m.home;
 const city = cityPaths();
 const q = quote(PRODUCTS[0], 1, 1);
 const share = Math.round((q.walkerPayTotal / q.distribution) * 100);
+// Thai only has spaces between phrases, so each phrase stays whole when a heading wraps.
+const phrases = (s: string) => (lang === 'th' ? s.split(' ') : [s]);
 ---
 <Base lang={lang} name="home" path="">
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="say"><h1>{h.title}</h1><p>{h.lead}</p><p class="hint" aria-live="polite"><Icon name="pin" /><span id="hint">{h.tapHint}</span></p></div>
-      <svg class="city" viewBox={`0 0 ${city.W} ${city.H}`} role="group" aria-label={h.mapAlt}>
-        {city.areas.map((a: any) => <a href={`${page(lang, 'map')}?area=${a.id}`} aria-label={`${a.name[lang]}, ${a.district[lang]}`} tabindex="-1"><path d={a.d} data-n={a.places.length} data-name={`${a.name[lang]}, ${a.district[lang]}`} /></a>)}
-      </svg>
-    </div>
+  <section class="wrap hero">
+    <div class="say"><h1>{phrases(h.title).map((p) => <><span class="whole">{p}</span>{' '}</>)}</h1><p>{h.lead}</p>
+      <div class="row doors"><a class="btn big" href={page(lang, 'map')}>{h.advertiseCta}</a><a class="btn big plain" href={page(lang, 'walk')}>{h.earnCta}</a></div></div>
+    <div class="group"><Seller kind="uncle" uid="-h" /><Seller kind="auntie" right="give" uid="-h" /><Seller kind="ponytail" right="wave" uid="-h" /></div>
   </section>
 
-  <section class="wrap paths">
-    <a class="path ink" href={page(lang, 'map')}><Icon name="shop" size={44} /><h2>{h.advertise}</h2><p>{h.advertiseText}</p><span class="btn big">{h.advertiseCta}</span></a>
-    <a class="path sun" href={page(lang, 'walk')}><Icon name="walk" size={44} /><h2>{h.earn}</h2><p>{h.earnText}</p><span class="btn big ink">{h.earnCta}</span></a>
+  <section class="wrap paths" data-land>
+    <a class="path shop" href={page(lang, 'map')}><h2>{h.advertise}</h2><p>{h.advertiseText}</p><span class="btn ink">{h.advertiseCta}</span></a>
+    <a class="path earn" href={page(lang, 'walk')}><h2>{h.earn}</h2><p>{h.earnText}</p><span class="btn ink">{h.earnCta}</span></a>
   </section>
 
-  <section class="wrap band split">
-    <div><h2 class="h1">{h.splitTitle}</h2><p class="muted">{h.splitText}</p></div>
-    <div class="money" role="img" aria-label={`${baht(q.walkerPayTotal, lang)} ${h.splitWalker}. ${baht(q.distribution - q.walkerPayTotal, lang)} ${h.splitUs}.`}>
+  <section class="wrap band where" data-land>
+    <div><h2 class="h1">{h.mapTitle}</h2><p class="hint" aria-live="polite"><Icon name="pin" /><span id="hint">{h.tapHint}</span></p><a class="btn big" href={page(lang, 'map')}>{h.openMap}</a></div>
+    <svg class="city" viewBox={`0 0 ${city.W} ${city.H}`} role="group" aria-label={h.mapAlt}>
+      {city.areas.map((a: any) => <a href={`${page(lang, 'map')}?area=${a.id}`} aria-label={`${a.name[lang]}, ${a.district[lang]}`} tabindex="-1"><path d={a.d} data-n={a.places.length} data-name={`${a.name[lang]}, ${a.district[lang]}`} /></a>)}
+    </svg>
+  </section>
+
+  <section class="boss"><div class="wrap boss-in">
+    <div class="words"><h2>{phrases(h.bossTitle).map((p) => <><span class="whole">{p}</span>{' '}</>)}</h2><p>{h.bossText}</p>
+      <ul>{m.how.promise.map((p) => <li><Icon name="check" /><span>{p}</span></li>)}</ul><a class="btn ink big" href={page(lang, 'walk')}>{h.earnCta}</a></div>
+    <div class="proud"><Seller kind="grandma" right="fist" uid="-b" /></div>
+  </div></section>
+
+  <section class="wrap band split" data-land>
+    <div><h2 class="h1">{h.splitTitle}</h2><p class="muted lead">{h.splitText}</p></div>
+    <div><div class="money" role="img" aria-label={`${baht(q.walkerPayTotal, lang)} ${h.splitWalker}. ${baht(q.distribution - q.walkerPayTotal, lang)} ${h.splitUs}.`}>
       <div class="walker" style={`flex:${share}`}><b>{baht(q.walkerPayTotal, lang)}</b><span>{h.splitWalker}</span></div>
       <div class="us" style={`flex:${100 - share}`}><b>{baht(q.distribution - q.walkerPayTotal, lang)}</b><span>{h.splitUs}</span></div>
-    </div>
-    <p class="small muted full">{h.splitNote}</p>
+    </div><p class="small muted">{h.splitNote}</p></div>
   </section>
 
-  <section class="wrap band">
+  <section class="wrap band" data-land>
     <h2 class="h1">{h.carryTitle}</h2><p class="muted lead">{h.carryText}</p>
-    <ul class="carry">{PRODUCTS.filter((p) => p.enabled).map((p) => (
-      <li class={p.recommended ? 'best' : ''}>{p.recommended ? <div class="sample"><div><b>{m.map.headlineEg}</b><span>{m.map.previewScan}</span></div><Qr text={`https://${brand.domain}`} label="QR" /></div> : <Icon name={p.icon} size={52} />}<h3>{p.name[lang]}</h3><p>{p.note[lang]}</p><p class="price">{fill(h.from, { price: baht(p.price, lang), unit: m.units[p.unit] })}</p>{p.recommended && <span class="tag wait">{h.recommended}</span>}</li>))}
+    <ul class="carry">{PRODUCTS.filter((p) => p.enabled).map((p, i) => (
+      <li><div class={`pic p${i % 5}`}><Thing name={p.icon} /></div><h3>{p.name[lang]}</h3>{p.recommended && <span class="tag wait">{h.recommended}</span>}<p>{p.note[lang]}</p><p class="price">{fill(h.from, { price: baht(p.price, lang), unit: m.units[p.unit] })}</p></li>))}
     </ul>
   </section>
 
-  <section class="wrap band">
+  <section class="wrap band" data-land>
     <h2 class="h1">{h.stepsTitle}</h2>
     <ol class="route">{h.steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
     <a class="btn big" href={page(lang, 'map')}>{h.openMap}</a>
@@ -62,26 +73,21 @@ const share = Math.round((q.walkerPayTotal / q.distribution) * 100);
   });
 </script>
 <style>
-  .hero { overflow: hidden; }
-  .hero-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 1rem; min-height: min(76vh, 720px); padding-block: 1rem 2.5rem; }
-  .say { position: relative; z-index: 1; } h1 { font-size: clamp(2.35rem, 1.3rem + 3.6vw, 4.1rem); } html[lang='th'] h1 { font-size: clamp(2.1rem, 1.2rem + 3.9vw, 4rem); line-height: 1.35; } .say > p { font-size: var(--t-l); margin-top: 1.25rem; max-width: 33rem; }
-  .hint { display: flex; gap: 0.5rem; align-items: center; font-family: var(--display); color: var(--rust); min-height: 3rem; }
-  .city { width: 118%; max-width: none; height: auto; margin-block: -2rem; }
-  .city path { fill: var(--peach); stroke: var(--cream); stroke-width: 3; stroke-linejoin: round; transition: fill 0.15s; }
-  .city path[data-n='3'] { fill: #FFD0AE; } .city path[data-n='4'] { fill: #FFB184; } .city path[data-n='5'] { fill: #FB8555; } .city path:is([data-n='6'], [data-n='7']) { fill: var(--orange); }
-  .city path:hover, .city a:focus-visible path { fill: var(--ink); }
-  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .path { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--r-l); text-decoration: none; }
-  .path h2 { font-size: var(--t-2xl); } .path p { font-size: var(--t-l); max-width: 28rem; flex: 1; } .path .btn { margin-top: 0.75rem; }
-  .path.ink { background: var(--ink); color: var(--cream); } .path.ink :global(.icon) { color: var(--orange); } .path.sun { background: var(--marigold); color: var(--ink); }
-  .band { margin-top: clamp(4rem, 9vw, 7rem); } .h1 { font-size: var(--t-2xl); } .lead { margin-top: 0.5rem; font-size: var(--t-l); }
-  .split { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem 3rem; align-items: center; } .full { grid-column: 1 / -1; }
-  .money { display: flex; border-radius: var(--r-pill); overflow: hidden; min-height: 116px; } .money div { display: grid; align-content: center; padding: 0.75rem 1.9rem; } .money b { font: 500 var(--t-xl)/1.3 var(--display); } .money .walker { background: var(--leaf); color: #fff; } .money .us { background: var(--peach); }
-  .carry { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-top: 1.75rem; } .carry li { background: var(--paper); border-radius: var(--r-m); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start; } .carry :global(.icon) { color: var(--orange); margin-bottom: 0.5rem; } .carry .price { margin-top: auto; padding-top: 0.5rem; font-family: var(--display); } .carry .best { grid-row: span 2; background: var(--peach); padding: 2.25rem; } .best h3 { font-size: var(--t-2xl); } .sample { align-self: stretch; margin-block: 0.5rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--ink); color: var(--cream); border-radius: var(--r-m); padding: 1.1rem 1.25rem; max-width: 27rem; transform: rotate(-2deg); } .sample b { font: 500 var(--t-xl)/1.35 var(--display); display: block; } .sample :global(.qr) { width: 104px; flex: none; }
-  /* The route: one thick round line with four stops, drawn like the logo's stride. */
-  .route { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 2.5rem; } .route li { position: relative; padding: 3.25rem 1.5rem 0 0; } .route li::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 14px; background: var(--orange); } .route li:first-child::before { border-radius: 9px 0 0 9px; } .route li:last-child::before { right: 45%; border-radius: 0 9px 9px 0; } .route li::after { content: ''; position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--cream); border: 11px solid var(--orange); } .route p { color: var(--ink-2); margin-top: 0.25rem; }
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; padding-top: clamp(2rem, 7vh, 5rem); } .say { padding-bottom: clamp(1rem, 7vw, 5.5rem); }
+  h1 { font-size: clamp(2.35rem, 1.4rem + 3.3vw, 4rem); line-height: 1.1; letter-spacing: -0.022em; } html[lang='th'] h1 { font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.6rem); line-height: 1.36; } .say > p { font-size: var(--t-l); max-width: 34rem; margin-top: 1.5rem; color: var(--ink-2); } .doors { margin-top: 2rem; }
+  .group { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-inline: 1rem; isolation: isolate; } .group::before { content: ''; position: absolute; z-index: -1; inset: 26% 0 0; background: var(--marigold); border-radius: var(--r-l) var(--r-l) 0 0; } .group > :global(*) { width: 37%; margin-inline: -2%; } .group > :global(:nth-child(2)) { width: 43%; z-index: 1; } .group :global(.s-shadow), .proud :global(.s-shadow) { display: none; }
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; } .path { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: var(--r-l); color: var(--ink); text-decoration: none; } .path.shop { background: var(--sky-soft); } .path.earn { background: var(--sun-soft); } .path p { font-size: var(--t-l); max-width: 30rem; flex: 1; } .path .btn { margin-top: 0.75rem; } .path:hover .btn { background: #352f5c; }
+  .hero + .paths { border-top: 2px solid var(--ink); padding-top: 1.5rem; }
+  .band { margin-top: clamp(5rem, 10vw, 8.5rem); } .h1 { font-size: var(--t-2xl); } .lead { margin-top: 0.6rem; font-size: var(--t-l); }
+  .where { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem 3rem; align-items: center; } .hint { display: flex; gap: 0.5rem; align-items: center; font: 500 var(--t-l)/1.4 var(--display); color: var(--rust); min-height: 3.6rem; margin-block: 0.75rem 1rem; }
+  .city { width: 100%; height: auto; } .city path { fill: var(--peach); stroke: #fff; stroke-width: 3; stroke-linejoin: round; transition: fill 0.15s; } .city path[data-n='3'] { fill: #FFD0AE; } .city path[data-n='4'] { fill: #FFB184; } .city path[data-n='5'] { fill: #FB8555; } .city path:is([data-n='6'], [data-n='7']) { fill: var(--orange); } .city path:hover { fill: var(--ink); }
+  .boss { background: var(--pink); margin-top: clamp(5rem, 10vw, 8.5rem); } .boss-in { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem 4rem; align-items: end; } .words { padding-block: clamp(3rem, 7vw, 6rem); } .words h2 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); } .words > p { font-size: var(--t-l); margin-top: 1rem; max-width: 34rem; } .words ul { margin-block: 1.75rem 2.25rem; max-width: 36rem; } .words li { display: flex; gap: 0.75rem; padding-block: 0.8rem; border-top: 1px solid rgb(31 27 58 / 0.3); font-size: 1.125rem; } .words li :global(.icon) { margin-top: 0.1em; } .proud { overflow: hidden; padding-top: 2rem; } .proud > :global(*) { width: 92%; margin-bottom: -26%; }
+  .split { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem 3rem; align-items: center; } .money { display: flex; border-radius: var(--r-m); overflow: hidden; min-height: 124px; } .money div { display: grid; align-content: center; padding: 0.75rem 1.75rem; } .money b { font: 600 var(--t-2xl)/1.25 var(--display); } .money .walker { background: var(--leaf); color: #fff; } .money .us { background: var(--leaf-soft); } .split .small { margin-top: 0.75rem; }
+  .carry { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem 1.25rem; margin-top: 2rem; } .carry li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; } .pic { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 0.75rem; border-radius: var(--r-m); background: var(--sky-soft); } .pic.p1 { background: var(--pink-soft); } .pic.p2 { background: var(--sun-soft); } .pic.p3 { background: var(--leaf-soft); } .pic.p4 { background: var(--peach); } .pic :global(.thing) { width: 58%; } .carry .price { margin-top: auto; padding-top: 0.5rem; font: 500 var(--t-m)/1.5 var(--display); }
+  .route { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 2.25rem 2.5rem; } .route li { position: relative; padding: 2.5rem 1.5rem 0 0; } .route li::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 4px; background: var(--orange); } .route li:last-child::before { right: 45%; } .route li::after { content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid var(--orange); } .route p { color: var(--ink-2); margin-top: 0.25rem; }
   @media (max-width: 860px) {
-    .hero-in { grid-template-columns: 1fr; min-height: 0; padding-block: 0.5rem 0; } .city { width: 100%; margin: 0.5rem 0 1.5rem; } .paths, .split { grid-template-columns: 1fr; } .carry { grid-template-columns: 1fr 1fr; } .carry li { padding: 1.1rem; } .carry .best { grid-column: 1 / -1; grid-row: auto; padding: 1.5rem; }
-    .route { grid-template-columns: 1fr; } .route li { padding: 0 0 1.75rem 3.5rem; } .route li::before { left: 11px; right: auto; top: 0; bottom: 0; width: 14px; height: auto; } .route li:first-child::before { border-radius: 9px 9px 0 0; } .route li:last-child::before { right: auto; bottom: 55%; border-radius: 0 0 9px 9px; } .money div { padding-inline: 1.4rem; }
+    .hero, .paths, .where, .boss-in, .split { grid-template-columns: 1fr; } .hero { gap: 1.5rem; padding-top: 1.25rem; } .say { padding-bottom: 0; } .say > p { margin-top: 1rem; } .doors { margin-top: 1.5rem; } .doors .btn { flex: 1 1 9rem; padding-inline: 0.75rem; font-size: var(--t-m); } .words { padding-bottom: 0; } .proud { padding-top: 0; } .proud > :global(*) { width: 66%; margin-inline: auto; margin-bottom: -18%; } .money div { padding-inline: 1.1rem; }
+    .carry { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; } .carry li:first-child { grid-column: 1 / -1; } .carry li:first-child .pic { aspect-ratio: 2; } .carry li:first-child .pic :global(.thing) { width: 42%; }
+    .route { grid-template-columns: 1fr; } .route li { padding: 0 0 1.75rem 2.5rem; } .route li::before { left: 9px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; } .route li:last-child::before { right: auto; bottom: 55%; }
   }
 </style>

@@ -10,6 +10,7 @@ import { MODE } from '../config/brand';
 import AreaMap from './AreaMap';
 import Handoff from './Handoff';
 import Icon from './Icon';
+import Seller from './Seller';
 import { Days, Err, Gate, Img, Listen, PickImage, type Base } from './ui';
 
 type P = Base<'walk' | 'days' | 'daysLong' | 'handoff' | 'map' | 'work'> & { assisted?: boolean };
@@ -59,7 +60,7 @@ export default function SignUp({ lang, m, assisted = false }: P) {
       <label class="check boxed"><input type="checkbox" checked={w.consent} onChange={(e) => up({ consent: e.currentTarget.checked })} /><span>{assisted ? t.agentConsent : t.agree}</span></label></> },
   ];
 
-  if (done) return <div class="ask stack"><Icon name="check" size={72} /><h1 ref={head} tabIndex={-1}>{t.done}</h1><p class="lead">{t.doneText}</p>
+  if (done) return <div class="ask stack"><div class="cheer"><Seller kind="ponytail" right="wave" /></div><h1 ref={head} tabIndex={-1}>{t.done}</h1><p class="lead">{t.doneText}</p>
     {MODE === 'live' ? <Handoff m={m} note={t.liveNote} text={[t.title, w.name, chosen.map((a) => a.name[lang]).join(', '), ...[...new Map(availability().map((a) => [`${a.weekday}`, `${m.daysLong[a.weekday]} ${hhmm(a.start)}–${hhmm(a.end)}`])).values()], state.products.filter((p) => w.products.includes(p.id)).map((p) => p.name[lang]).join(', '), fill(t.kg, { n: w.kg }), agent.name && `${t.agentName}: ${agent.name} ${agent.group}`].filter(Boolean).join('\n')} />
       : <><p class="note">{t.doneDemo}</p><div class="row"><a class="btn" href={page(lang, 'work')}>{t.open}</a><a class="btn plain" href={page(lang, 'admin')}>{m.common.admin}</a></div></>}
     {assisted && <button class="btn ink" onClick={() => location.reload()}>{t.another}</button>}</div>;

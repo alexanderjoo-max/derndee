@@ -29,7 +29,7 @@ export function demoWalkers(areas: Area[], count = 600, seed = 7): Walker[] {
       ([0, 1, 2, 3, 4, 5, 6] as Weekday[]).filter((d) => everyDay || d !== off).map((weekday) => ({ areaId: a.id, weekday, start: hours[0], end: hours[1] })));
     const products = ['coupon', 'flyer', ...(r() < 0.5 ? ['sample'] : []), ...(r() < 0.6 ? ['wearable'] : []), ...(r() < 0.45 ? ['survey'] : [])];
     return {
-      id: `demo_${i + 1}`, demo: true, status: i % 97 === 5 ? 'pending' : 'approved', paused: r() < 0.03, name: `Sample walker ${i + 1}`, english: r() < 0.25,
+      id: `demo_${i + 1}`, demo: true, status: i % 211 === 5 ? 'pending' : 'approved', paused: r() < 0.03, name: `Sample walker ${i + 1}`, english: r() < 0.25,
       availability, products, maxKg: pick([1, 2, 3, 5]), signInWith: 'line', phoneLast4: '0000', promptpayLast4: '0000',
       consent: { version: 'demo', at: '2026-01-01T00:00:00.000Z', by: 'self' }, completed: Math.floor(r() * 12), dropped: r() < 0.15 ? 1 : 0, createdAt: '2026-01-01T00:00:00.000Z',
     } satisfies Walker;

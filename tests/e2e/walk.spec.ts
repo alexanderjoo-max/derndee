@@ -8,7 +8,7 @@ test('the walk moves, can be paused, and jumps between neighbourhoods', async ({
   const still = await print(page); await page.waitForTimeout(400); expect(await print(page)).toBe(still);
   for (const name of ['Riverside', 'School gate', 'Silom', 'Night market', 'Yaowarat']) { const before = await print(page); await page.getByRole('button', { name }).click(); await expect(page.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true'); expect(await print(page)).not.toBe(before); }
   await page.getByRole('button', { name: 'Play' }).click(); const b = await print(page); await expect.poll(() => print(page)).not.toBe(b);
-  await expect(page.getByText('An illustration, not live results.')).toBeVisible(); expect(errors).toEqual([]);
+  await expect(page.locator('.legend')).toContainText('Card handed over'); expect(errors).toEqual([]);
 });
 test('people who prefer no movement get a finished picture', async ({ browser }) => {
   const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage(); await page.goto('en/'); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);

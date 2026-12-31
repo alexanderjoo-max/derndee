@@ -18,5 +18,5 @@ const lang = Astro.params.lang as Lang, m = messages(lang), t = m.pricing;
     <Calculator client:load lang={lang} m={pick(lang, 'map', 'units', 'pricing')} />
     <div class="scroll" tabindex="0" role="region" aria-label={t.title}><table><thead><tr><th>{t.product}</th><th>{t.handout}</th><th>{t.making}</th><th>{t.perDay}</th><th>{t.walkerEarns}</th><th>{t.minimum}</th></tr></thead>
       <tbody>{PRODUCTS.map((p) => <tr><td><span class="row"><Icon name={p.icon} />{p.name[lang]}</span></td>{p.enabled ? <><td>{baht(p.price, lang)}</td><td>{p.makePrice ? baht(p.makePrice, lang) : '–'}</td><td>{num(p.unitsPerShift, lang)} {unitWord(m, p)}</td><td>{baht(quote(p, 1, 1).payPerShift, lang)}</td><td>{num(p.minUnits, lang)} {unitWord(m, p)}</td></> : <td colspan="5" class="muted">{t.off}</td>}</tr>)}</tbody></table></div>
-    <p class="note">{t.placeholder}</p><p><a class="btn big" href={page(lang, 'map')}>{t.cta}</a></p></div>
+    <p class="note">{t.fixed}</p><p><a class="btn big" href={page(lang, 'map')}>{t.cta}</a></p></div>
 </Base>

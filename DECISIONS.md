@@ -36,8 +36,9 @@ The brief says to ask about these. The owner asked not to be prompted, so each u
 - **Dates** use the Western year in Thai too, to avoid mix-ups with payment slips
 - **The street:** drawn from scratch in code: Yaowarat, the river, a school gate, Silom and a night market. The stock picture the owner sent is watermarked and unlicensed, so it is not used or traced. Trays hold plain slips, because the brief rules out lottery ticket artwork
 - **School gate:** cards go to adults only in the picture. Whether walkers may hand out near schools is a question for `LEGAL_CHECKLIST.md`
-- **No numbers in the animation:** squares mark cards given and scanned, and the page says it is an illustration and that walkers are not followed. The price beside the map comes from the real price list
+- **No numbers in the animation:** squares mark cards given and scanned. The owner had the "illustration, not live results" line removed on 31 Dec 2026. The price beside the map comes from the real price list
 - **"Same walk. More income." section:** every figure links to its source and shows its year. The income bars are an example: tickets use the ceiling of a 2014 survey (10,000 baht a month or less, so 330 a day at most), cards use the real price list. The survey is old and small, so replace it when there is better data
+- **Disclaimers removed at the owner's request:** the lines under the street and the income chart, and "prices may change before launch" on Home and Pricing. The chart keeps a source link. Prices other than the coupon card are still placeholders, so confirm them before the live launch
 - **Not on the site:** how many people a walker passes each day. The figure of about 1,000 is our own estimate until walkers count it
 - **Wording:** says many sellers have "few other ways to earn", not that they cannot get other jobs. The first is what the sources show, and it is more respectful
 - **Movement:** the walk loops and has a pause button, stops off screen, and becomes a still picture when the phone asks for less movement

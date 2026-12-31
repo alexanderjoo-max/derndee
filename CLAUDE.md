@@ -43,7 +43,7 @@ Street advertising carried by Bangkok's walking lottery sellers. Static app on G
 - Screens get messages as props through `pick(lang, …)`, so a page ships one language
 - Colours, type and radii come from `src/styles/tokens.css`. White on orange fails contrast at small sizes: use ink on orange, and `--rust` for small orange text
 - Look: tech and real life together. A lit, detailed Bangkok street above, precise data below. Not childish, no cartoon figures, no large flat blocks of colour. White page, IBM Plex Sans Thai headings, thin lines (`--edge`), orange as the accent
-- The street (`src/scene/`, shown by `Walk.astro`) is the signature. People have adult proportions. No names, no real people, no lottery ticket artwork (trays hold plain slips), no invented numbers. Cards go to adults, the school gate included. Always say it is an illustration and that walkers are not followed
+- The street (`src/scene/`, shown by `Walk.astro`) is the signature. People have adult proportions. No names, no real people, no lottery ticket artwork (trays hold plain slips), no invented numbers. Cards go to adults, the school gate included. No visible disclaimer under it (owner's choice); the picture's alt text says it is an illustration
 - Movement shows the product working. The walk loops, so it keeps its pause button, stops off screen and shows a still picture under reduced motion. Everything else plays once. Content is never hidden until it animates. Scenery is painted in a worker (`painter.ts`): keep it there or the walk stutters
 - Icons: `Icon.tsx`, 24px grid, one round 2.4 line. Do not redraw the logo
 - Links use `page()` and `asset()`, because the site may sit under `/derndee/`
@@ -51,4 +51,5 @@ Street advertising carried by Bangkok's walking lottery sellers. Static app on G
 - Tables sit in `<div class="scroll" role="region" tabIndex={0} aria-label=…>` so keyboards can reach them
 - Anything importing `demo.ts` must test `import.meta.env.PUBLIC_MODE` right there, not `MODE`, or sample data ends up in the live build. `live.spec.ts` checks
 - New UI: check 375px and 1440px in both languages
+- No disclaimers in the public copy unless they do a job: the demo label, privacy and pay promises to walkers, what a price leaves out, sources, and the legal drafts stay
 - Changes are additive. Do not restyle or remove working features unless asked

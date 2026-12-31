@@ -1,0 +1,1 @@
+var e={name:`Derndee`,nameTh:`เดินดี`,domain:`derndee.com`,logo:`brand/derndee-logo.svg`,tagline:{th:`ใบปลิวของคุณ เดินไปถึงคน`,en:`Your flyers, on foot`},support:{email:``,lineId:``,phone:``}},t=`demo`,n=`https://tiles.openfreemap.org/styles/positron`;export{t as n,e as r,n as t};

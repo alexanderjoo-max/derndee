@@ -105,9 +105,11 @@ function Handle({ sheet, setSheet, label }: { sheet: string; setSheet: (s: 'peek
 }
 
 function Search({ lang, m, areas, pick, find }: P & { areas: Area[]; pick: (h: Hit) => void; find: (p: [number, number]) => string | undefined }) {
-  const [q, setQ] = useState(''), [places, setPlaces] = useState<Place[]>([]), [i, setI] = useState(0);
+  const [q, setQ] = useState(''), [places, setPlaces] = useState<Place[]>([]), [wait, setWait] = useState(true), [i, setI] = useState(0), asked = useRef(false);
   const t = m.map, kinds: Record<string, string> = { district: t.kindDistrict, area: t.kindArea, station: t.kindStation, mall: t.kindMall, market: t.kindMarket, university: t.kindUniversity, park: t.kindPark, sight: t.kindSight };
-  const load = () => { if (!places.length) fetch(asset('data/places.json')).then((r) => (r.ok ? r.json() : [])).then(setPlaces).catch(() => {}); };
+  // Asked for as the page opens, so the first search already knows the stations. If it fails, the next key press tries again.
+  const load = () => { if (asked.current) return; asked.current = true; setWait(true); fetch(asset('data/places.json')).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(setPlaces).catch(() => { asked.current = false; }).finally(() => setWait(false)); };
+  useEffect(load, []);
   const hits = useMemo(() => {
     const s = plainQuery(q); if (!s) return [];
     const rank = (th: string, en: string, ref = '') => { const e = en.toLowerCase(); return ref.toLowerCase().split(' ').includes(s) || e === s || th === s ? 0 : e.startsWith(s) || th.startsWith(s) ? 1 : e.includes(s) || th.includes(s) ? 2 : 9; };
@@ -122,7 +124,7 @@ function Search({ lang, m, areas, pick, find }: P & { areas: Area[]; pick: (h: H
   const go = (h: Hit) => { const id = h.point && find(h.point); pick({ ...h, areas: h.areas.length ? h.areas : id ? [id] : [] }); setQ(''); };
   return <div class="search field"><div class="search-in"><Icon name="search" /><input type="text" enterkeyhint="search" autocomplete="off" role="combobox" aria-expanded={!!q} aria-controls="hits" aria-autocomplete="list" aria-activedescendant={hits[i] ? `hit-${i}` : undefined} aria-label={t.search} placeholder={t.search} value={q} onFocus={load} onInput={(e) => { setQ(e.currentTarget.value); setI(0); load(); }}
     onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setI(Math.min(hits.length - 1, i + 1)); } else if (e.key === 'ArrowUp') { e.preventDefault(); setI(Math.max(0, i - 1)); } else if (e.key === 'Enter' && hits[i]) go(hits[i]); else if (e.key === 'Escape') setQ(''); }} /></div>
-    {q && <ul id="hits" class="hits" role="listbox">{hits.map((h, n) => <li key={h.key} id={`hit-${n}`} role="option" aria-selected={n === i} onPointerDown={(e) => e.preventDefault()} onClick={() => go(h)}><b>{h[lang]}</b><span class="muted small">{kinds[h.kind]}{h.sub && ` · ${h.sub}`}</span></li>)}{!hits.length && <li class="muted" role="option" aria-selected="false">{t.searchNone}</li>}</ul>}</div>;
+    {q && <ul id="hits" class="hits" role="listbox">{hits.map((h, n) => <li key={h.key} id={`hit-${n}`} role="option" aria-selected={n === i} onPointerDown={(e) => e.preventDefault()} onClick={() => go(h)}><b>{h[lang]}</b><span class="muted small">{kinds[h.kind]}{h.sub && ` · ${h.sub}`}</span></li>)}{!hits.length && <li class="muted" role="option" aria-selected="false" aria-disabled="true">{wait ? m.common.loading : t.searchNone}</li>}</ul>}</div>;
 }
 
 function FilterPanel({ lang, m, d, up, products, on }: P & { d: Draft; up: (p: Partial<Draft>) => void; products: ReturnType<typeof read>['products']; on: number }) {

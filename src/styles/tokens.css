@@ -19,6 +19,8 @@
   --display: 'Bricolage Grotesque Variable', 'IBM Plex Sans Thai', 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
   --body: 'IBM Plex Sans Thai Looped', 'Noto Sans Thai Looped', system-ui, sans-serif;
 
+  --heavy: 800; /* headings and big numbers. Thai stops at 700, the heaviest IBM Plex Sans Thai */
+
   --t-s: 0.9375rem; --t-m: 1.0625rem; --t-l: 1.25rem; --t-xl: 1.625rem;
   --t-2xl: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem);
   --t-hero: clamp(2.35rem, 1.5rem + 3vw, 3.75rem);

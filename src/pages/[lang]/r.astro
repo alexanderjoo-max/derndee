@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/app.css';
+import Screen from '../../components/Scan';
+import { pick } from '../../lib/i18n';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} name="scan" path="r" hidden>
+  <Screen client:only="preact" lang={lang} m={pick(lang, 'common', 'errors', 'scan')} />
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/app.css';
+import Screen from '../../components/Work';
+import { pick } from '../../lib/i18n';
+import { langPaths } from '../../lib/city';
+import type { Lang } from '../../domain/types';
+import { MODE } from '../../config/brand';
+// Job screens need shared data, so the live build leaves them out until there is a backend.
+export const getStaticPaths = () => (MODE === 'demo' ? langPaths() : []);
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} name="work" path="work" hidden>
+  <Screen client:only="preact" lang={lang} m={pick(lang, 'common', 'errors', 'work', 'days', 'walk', 'units')} />
+</Base>
